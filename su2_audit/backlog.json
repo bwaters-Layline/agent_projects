@@ -1,0 +1,3974 @@
+[
+ {
+  "id": "PHY-001",
+  "title": "Device-side physics model layer (templated point kernels)",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-002",
+  "title": "Non-dimensionalisation and reference-state system",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-003",
+  "title": "Automatic differentiation of point kernels (forward-mode dual numbers on device)",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-001"
+  ]
+ },
+ {
+  "id": "PHY-004",
+  "title": "Exact wall distance field",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-005",
+  "title": "Transport property models (viscosity, conductivity)",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-001"
+  ]
+ },
+ {
+  "id": "PHY-006",
+  "title": "Laminar viscous flux on Cartesian, 2:1 and cut faces",
+  "p": "P0",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-005",
+   "PHY-002"
+  ]
+ },
+ {
+  "id": "PHY-007",
+  "title": "No-slip wall boundary conditions on cut cells (adiabatic, isothermal, heat flux)",
+  "p": "P0",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-008",
+  "title": "Image-point / IBM-style wall gradient for small cut cells",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-007"
+  ]
+ },
+ {
+  "id": "PHY-009",
+  "title": "Near-wall quadratic reconstruction (revive Berger–Aftosmis 2012 model)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-007"
+  ]
+ },
+ {
+  "id": "PHY-010",
+  "title": "Small-cell stability for viscous terms (stiffness of cut slivers)",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-011",
+  "title": "Viscous fluxes at domain (box) boundaries",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-012",
+  "title": "Viscous Jacobians for Newton, implicit stages and preconditioners",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-013",
+  "title": "Viscous FAS multigrid on agglomerated levels",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-010",
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-014",
+  "title": "Viscous surface outputs (Cf, Ch, y+, wall shear, separation lines)",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-007"
+  ]
+ },
+ {
+  "id": "PHY-015",
+  "title": "Discrete adjoint of the laminar NS residual",
+  "p": "P1",
+  "d": "L",
+  "canonical": "ADJ-049",
+  "deps": [
+   "PHY-003",
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-016",
+  "title": "Viscous (laminar NS) strand solver",
+  "p": "P0",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-005",
+   "PHY-002"
+  ]
+ },
+ {
+  "id": "PHY-017",
+  "title": "Viscous overset coupling (strand ↔ Cartesian)",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-006",
+   "PHY-016"
+  ]
+ },
+ {
+  "id": "PHY-018",
+  "title": "Algebraic wall function for cut-cell RANS (Spalding / Reichardt, Nichols–Nelson compressible)",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-007",
+   "PHY-008",
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-019",
+  "title": "ODE equilibrium wall model (Berger–Aftosmis style) for cut cells",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-018"
+  ]
+ },
+ {
+  "id": "PHY-020",
+  "title": "Wall functions on strands (coarse first layer)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-018",
+   "PHY-016"
+  ]
+ },
+ {
+  "id": "PHY-021",
+  "title": "Non-equilibrium / pressure-gradient-sensitive wall models",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-019"
+  ]
+ },
+ {
+  "id": "PHY-022",
+  "title": "Moving and rotating no-slip walls",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-007"
+  ]
+ },
+ {
+  "id": "PHY-023",
+  "title": "Turbulence–flow coupling architecture (coupled vs segregated)",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-001"
+  ]
+ },
+ {
+  "id": "PHY-024",
+  "title": "Spalart–Allmaras turbulence model (baseline, coupled)",
+  "p": "P0",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-023",
+   "PHY-006",
+   "PHY-005",
+   "PHY-004"
+  ]
+ },
+ {
+  "id": "PHY-025",
+  "title": "SA-neg (negative SA)",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-026",
+  "title": "SA ft2 trip term",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-027",
+  "title": "SA Edwards modification",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-028",
+  "title": "SA compressibility correction (SA-comp)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-029",
+  "title": "SA rotation/curvature correction (SA-R and SA-RC)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-030",
+  "title": "Quadratic constitutive relation (QCR2000, QCR2013, QCR2020)",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-031",
+  "title": "SA roughness extension (Boeing / Aupoix–Spalart)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024",
+   "PHY-004"
+  ]
+ },
+ {
+  "id": "PHY-032",
+  "title": "SA-BCM transition (Bas–Cakmakcioglu)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-033",
+  "title": "Menter SST k–ω (2003m, 1994m)",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-023",
+   "PHY-006",
+   "PHY-004"
+  ]
+ },
+ {
+  "id": "PHY-034",
+  "title": "SST variants: vorticity / Kato–Launder production, sustaining terms, compressibility, DLL",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-033"
+  ]
+ },
+ {
+  "id": "PHY-035",
+  "title": "SST rough-wall boundary conditions",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-033"
+  ]
+ },
+ {
+  "id": "PHY-036",
+  "title": "SST uncertainty quantification (eigenspace perturbation)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-033"
+  ]
+ },
+ {
+  "id": "PHY-037",
+  "title": "Turbulent heat flux and transport closures",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-038",
+  "title": "Turbulence free-stream, inflow and fixed-value controls",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-039",
+  "title": "Turbulence on multigrid coarse levels",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-024",
+   "PHY-013"
+  ]
+ },
+ {
+  "id": "PHY-040",
+  "title": "Discrete adjoint of RANS (no frozen turbulence)",
+  "p": "P1",
+  "d": "L",
+  "canonical": "ADJ-050",
+  "deps": [
+   "PHY-003",
+   "PHY-024",
+   "ADJ-049"
+  ]
+ },
+ {
+  "id": "PHY-041",
+  "title": "RANS on strands (SA/SST with line-implicit solve)",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-024",
+   "PHY-016"
+  ]
+ },
+ {
+  "id": "PHY-042",
+  "title": "Turbulence output fields",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-043",
+  "title": "Langtry–Menter γ–Re_θ transition model (LM)",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-024",
+   "PHY-033"
+  ]
+ },
+ {
+  "id": "PHY-044",
+  "title": "Physical-time (dual-time) integration — prerequisite for unsteady physics",
+  "p": "P1",
+  "d": "M",
+  "canonical": "NUM-023",
+  "deps": []
+ },
+ {
+  "id": "PHY-045",
+  "title": "Hybrid RANS/LES: SA-DES, SA-DDES, SA-IDDES/EDDES/ZDES",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "NUM-023",
+   "PHY-024"
+  ]
+ },
+ {
+  "id": "PHY-046",
+  "title": "Low-dissipation flux blending for scale-resolving simulations",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-045"
+  ]
+ },
+ {
+  "id": "PHY-047",
+  "title": "Stochastic backscatter model",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-045"
+  ]
+ },
+ {
+  "id": "PHY-048",
+  "title": "LES subgrid-scale models (Smagorinsky, WALE, Vreman) and wall-modelled LES",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-023",
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-049",
+  "title": "Generalised equation-of-state interface and non-ideal fluxes",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-001"
+  ]
+ },
+ {
+  "id": "PHY-050",
+  "title": "Thermally perfect gas (cp(T) polynomials / NASA 7-coefficient)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-049"
+  ]
+ },
+ {
+  "id": "PHY-051",
+  "title": "Equilibrium air (tabulated / curve fits)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-049"
+  ]
+ },
+ {
+  "id": "PHY-052",
+  "title": "Cubic real-gas EOS: van der Waals and Peng–Robinson",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-049"
+  ]
+ },
+ {
+  "id": "PHY-053",
+  "title": "CoolProp / external property libraries",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-049"
+  ]
+ },
+ {
+  "id": "PHY-054",
+  "title": "Data-driven fluid model (MLP / LUT entropy-based EOS)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-049"
+  ]
+ },
+ {
+  "id": "PHY-055",
+  "title": "Axisymmetric formulation (2D builds)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "BND-039",
+  "deps": [
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-056",
+  "title": "Volume source-term framework (body force, gravity, user sources)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-057",
+  "title": "Actuator disk as a volume source (with BEM loading)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "BND-028",
+  "deps": [
+   "PHY-056"
+  ]
+ },
+ {
+  "id": "PHY-058",
+  "title": "Steady rotating reference frame",
+  "p": "P2",
+  "d": "M",
+  "canonical": "BND-041",
+  "deps": [
+   "PHY-056",
+   "PHY-022"
+  ]
+ },
+ {
+  "id": "PHY-059",
+  "title": "Vorticity confinement",
+  "p": "P3",
+  "d": "S",
+  "canonical": "BND-040",
+  "deps": [
+   "PHY-056"
+  ]
+ },
+ {
+  "id": "PHY-060",
+  "title": "Wind gust source / gust encounter",
+  "p": "P3",
+  "d": "M",
+  "canonical": "BND-050",
+  "deps": [
+   "NUM-023",
+   "PHY-056"
+  ]
+ },
+ {
+  "id": "PHY-061",
+  "title": "Heat solver upgrades: variable conductivity, sources, Robin and flux BCs, per-patch conditions",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-062",
+  "title": "Solid-region (body interior) meshing for conduction",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-063",
+  "title": "Conjugate heat transfer (fluid–solid coupling)",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-061",
+   "PHY-007",
+   "PHY-062"
+  ]
+ },
+ {
+  "id": "PHY-064",
+  "title": "Weakly coupled scalar heat equation in the fluid (passive temperature)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-066"
+  ]
+ },
+ {
+  "id": "PHY-065",
+  "title": "P1 radiation model",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-061",
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-066",
+  "title": "Generic scalar transport solver (passive scalars, species)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-023",
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-067",
+  "title": "Multi-species mixture thermodynamics and transport (frozen)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-050",
+   "PHY-066"
+  ]
+ },
+ {
+  "id": "PHY-068",
+  "title": "Finite-rate chemistry (Cantera-based reacting flow)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-067"
+  ]
+ },
+ {
+  "id": "PHY-069",
+  "title": "Flamelet-generated manifold (FGM) combustion",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-066",
+   "PHY-054"
+  ]
+ },
+ {
+  "id": "PHY-070",
+  "title": "Thermochemical nonequilibrium (NEMO: multi-species, two-temperature)",
+  "p": "P2",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "PHY-049",
+   "PHY-066",
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-071",
+  "title": "Catalytic and slip walls for nonequilibrium flow",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-070"
+  ]
+ },
+ {
+  "id": "PHY-072",
+  "title": "Additional robust shock fluxes: AUSM+-up, SLAU, AUSMPW+, MSW, Roe with entropy fix",
+  "p": "P2",
+  "d": "S",
+  "canonical": "NUM-001",
+  "deps": [
+   "PHY-049"
+  ]
+ },
+ {
+  "id": "PHY-073",
+  "title": "Low-Mach preconditioning for the compressible solver",
+  "p": "P2",
+  "d": "M",
+  "canonical": "NUM-006",
+  "deps": []
+ },
+ {
+  "id": "PHY-074",
+  "title": "Incompressible solver (density-based artificial compressibility, variable density)",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "PHY-006",
+   "NUM-006"
+  ]
+ },
+ {
+  "id": "PHY-075",
+  "title": "Buoyancy (Boussinesq / variable-density gravity)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-056"
+  ]
+ },
+ {
+  "id": "PHY-076",
+  "title": "Streamwise periodic flow",
+  "p": "P3",
+  "d": "M",
+  "canonical": "BND-015",
+  "deps": [
+   "PHY-056"
+  ]
+ },
+ {
+  "id": "PHY-077",
+  "title": "Static aeroelasticity by re-cutting (modal / beam structural model)",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-014"
+  ]
+ },
+ {
+  "id": "PHY-078",
+  "title": "External structural-solver coupling (preCICE) instead of an in-house FEA",
+  "p": "P3",
+  "d": "M",
+  "canonical": "OUT-074",
+  "deps": [
+   "PHY-077"
+  ]
+ },
+ {
+  "id": "PHY-079",
+  "title": "In-house finite-element structural solver (linear/nonlinear elasticity)",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "PHY-062"
+  ]
+ },
+ {
+  "id": "PHY-080",
+  "title": "Dynamic FSI / moving bodies (re-cut per time step)",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "MSH-010",
+  "deps": [
+   "NUM-023",
+   "PHY-077"
+  ]
+ },
+ {
+  "id": "PHY-081",
+  "title": "FEM discontinuous-Galerkin solver (not recommended)",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-082",
+  "title": "Continuous adjoint solvers (not recommended)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "PHY-083",
+  "title": "Poisson / gradient (Sobolev) smoothing solvers",
+  "p": "P3",
+  "d": "S",
+  "canonical": "ADJ-022",
+  "deps": []
+ },
+ {
+  "id": "PHY-084",
+  "title": "Template solver / plug-in physics pattern",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-001"
+  ]
+ },
+ {
+  "id": "PHY-085",
+  "title": "Navier–Stokes manufactured-solution suite on cut geometry",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-006"
+  ]
+ },
+ {
+  "id": "PHY-086",
+  "title": "Laminar validation cases (Blasius, cylinder, laminar airfoil, Couette/Poiseuille)",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-007"
+  ]
+ },
+ {
+  "id": "PHY-087",
+  "title": "RANS verification and validation ladder (NASA TMR, SU2 V&V)",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-018",
+   "PHY-024",
+   "PHY-041"
+  ]
+ },
+ {
+  "id": "PHY-088",
+  "title": "Heat-transfer and hypersonic validation",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-014",
+   "PHY-037"
+  ]
+ },
+ {
+  "id": "NUM-001",
+  "title": "Roe flux with entropy fix and dissipation scaling",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-002",
+  "title": "HLLE and HLLE+ fluxes and a hybrid HLLC/HLLE carbuncle cure",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-003",
+  "title": "AUSM+-up and AUSM+-up2 all-speed fluxes",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-004",
+  "title": "SLAU and SLAU2 fluxes",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-003"
+  ]
+ },
+ {
+  "id": "NUM-005",
+  "title": "Low-Mach Roe variants (L2Roe, LMRoe) and the Rieper low-Mach velocity correction",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-001"
+  ]
+ },
+ {
+  "id": "NUM-006",
+  "title": "Low-Mach preconditioning (Roe–Turkel and Weiss–Smith time-derivative preconditioning)",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "NUM-001"
+  ]
+ },
+ {
+  "id": "NUM-007",
+  "title": "Steger–Warming and modified Steger–Warming flux-vector splitting",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-008",
+  "title": "JST centred scheme family (scalar, matrix, KE) as a reference scheme",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-009",
+  "title": "Kinetic-energy- and entropy-preserving split fluxes",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-010",
+  "title": "Analytic first-order Jacobians for HLLC, Roe and AUSM fluxes",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-001"
+  ]
+ },
+ {
+  "id": "NUM-011",
+  "title": "Diagonal-dominance controls for the compact Jacobian",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-010"
+  ]
+ },
+ {
+  "id": "NUM-012",
+  "title": "Venkatakrishnan–Wang limiter with a dimensionless epsilon",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-013",
+  "title": "Nishikawa R3/R4/R5 limiters",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-012"
+  ]
+ },
+ {
+  "id": "NUM-014",
+  "title": "Edge-based van Albada limiter (no point limiter pass)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-015",
+  "title": "U-MUSCL kappa reconstruction on regular faces",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-016",
+  "title": "Continuous order ramp (first-to-second-order blend)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-017",
+  "title": "Hysteresis on non-physical reconstruction fallbacks",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-018",
+  "title": "Statistical outlier mitigation",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-017"
+  ]
+ },
+ {
+  "id": "NUM-019",
+  "title": "Least-squares weighting options",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-020",
+  "title": "Green–Gauss gradient option (with cut-cell correction)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-021",
+  "title": "Symmetry and slip-wall mirror rows in the gradient fit",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-022",
+  "title": "Geometric limiter modifiers (sharp-edge and wall-distance factors)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-023",
+  "title": "Dual time stepping (BDF1 and BDF2) for time-accurate flow",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-024",
+  "title": "Explicit time-accurate Runge–Kutta with small-cut-cell stabilisation",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-025",
+  "title": "Time-accurate local time stepping by refinement level (subcycling)",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "NUM-024"
+  ]
+ },
+ {
+  "id": "NUM-026",
+  "title": "Harmonic balance for time-periodic flows",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "BND-051",
+  "deps": [
+   "NUM-023"
+  ]
+ },
+ {
+  "id": "NUM-027",
+  "title": "Higher-order implicit time integration (ESDIRK, BDF variable step)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-023"
+  ]
+ },
+ {
+  "id": "NUM-028",
+  "title": "Per-cell CFL adaptation and local under-relaxation for implicit solves",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-029",
+  "title": "Linear-convergence-aware and oscillation-aware CFL controller",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-030",
+  "title": "Newton–Krylov operator relaxation (blended first/second-order JVP)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-016"
+  ]
+ },
+ {
+  "id": "NUM-031",
+  "title": "Approximate-Newton startup with the assembled preconditioner",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-037"
+  ]
+ },
+ {
+  "id": "NUM-032",
+  "title": "BiCGStab and CG in the shared linear-algebra layer",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-033",
+  "title": "Krylov subspace recycling (FGCRO-DR) across Newton steps and adjoint solves",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-034",
+  "title": "Nested inner-solver preconditioning",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-037"
+  ]
+ },
+ {
+  "id": "NUM-035",
+  "title": "Stationary smoother mode for linear solves",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "NUM-038"
+  ]
+ },
+ {
+  "id": "NUM-036",
+  "title": "Communication-avoiding and pipelined GMRES",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-037",
+  "title": "Native block ILU(k) preconditioner for flow Newton and implicit stages",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-038",
+  "title": "Multicolour block symmetric Gauss–Seidel (LU-SGS) preconditioner and smoother",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-039",
+  "title": "Device-side ILU factorisation and multi-seed RCM ordering",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-037"
+  ]
+ },
+ {
+  "id": "NUM-040",
+  "title": "Mixed-precision preconditioner and matrix storage",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-037"
+  ]
+ },
+ {
+  "id": "NUM-041",
+  "title": "Quantised (int8) off-diagonal block storage",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-040"
+  ]
+ },
+ {
+  "id": "NUM-042",
+  "title": "Line-implicit (linelet) preconditioning on the octree",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "NUM-037"
+  ]
+ },
+ {
+  "id": "NUM-043",
+  "title": "Sparse direct solve for small problems and the coarsest multigrid level",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-044",
+  "title": "Implicit smoothing of prolongated corrections",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-045",
+  "title": "Multigrid smoothing early exit and per-level Courant scaling",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-046",
+  "title": "Full-multigrid promotion on convergence or stagnation",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-047",
+  "title": "Directional (semi-) and line agglomeration for anisotropic leaves",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-048",
+  "title": "Adaptive restriction and prolongation damping (fallback only)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-049",
+  "title": "Cauchy convergence criteria on functionals",
+  "p": "P1",
+  "d": "S",
+  "canonical": "OUT-008",
+  "deps": []
+ },
+ {
+  "id": "NUM-050",
+  "title": "Per-equation RMS and maximum residual with location",
+  "p": "P2",
+  "d": "S",
+  "canonical": "OUT-002",
+  "deps": []
+ },
+ {
+  "id": "NUM-051",
+  "title": "SIMD packet kernels for HLLC and the new fluxes",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-052",
+  "title": "Internal reference scaling for numerical constants",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "NUM-053",
+  "title": "Kokkos-portable colouring utilities for Gauss–Seidel-type kernels",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-001",
+  "title": "Per-component BC assignment on embedded surfaces",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-002",
+  "title": "Per-patch boundary parameters and patch-integrated reductions",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-003",
+  "title": "Characteristic far field as a named, default-able condition",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-004",
+  "title": "2D far-field point-vortex correction",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-003"
+  ]
+ },
+ {
+  "id": "BND-005",
+  "title": "Subsonic total-pressure / total-temperature inlet",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-002",
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-006",
+  "title": "Mass-flow inlet",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-005"
+  ]
+ },
+ {
+  "id": "BND-007",
+  "title": "Supersonic inlet with per-patch primitive state",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-008",
+  "title": "Supersonic outlet alias and outlet validation",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-009",
+  "title": "Per-patch static-pressure outlet and target-mass-flow outlet",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-002"
+  ]
+ },
+ {
+  "id": "BND-010",
+  "title": "Riemann boundary-condition family",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-009",
+   "BND-005"
+  ]
+ },
+ {
+  "id": "BND-011",
+  "title": "Giles non-reflecting boundary conditions",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "BND-016",
+   "BND-010"
+  ]
+ },
+ {
+  "id": "BND-012",
+  "title": "Radial-equilibrium outlet",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-011"
+  ]
+ },
+ {
+  "id": "BND-013",
+  "title": "Translational periodic boundaries",
+  "p": "P1",
+  "d": "L",
+  "canonical": "MSH-005",
+  "deps": []
+ },
+ {
+  "id": "BND-014",
+  "title": "Rotational periodic boundaries",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "BND-055",
+   "MSH-005"
+  ]
+ },
+ {
+  "id": "BND-015",
+  "title": "Streamwise-periodic driven flow",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-056",
+   "MSH-005"
+  ]
+ },
+ {
+  "id": "BND-016",
+  "title": "Domain-side sub-patches and arbitrary-plane boundary patches",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-017",
+  "title": "Moving-wall (wall-velocity) slip condition",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-018",
+  "title": "Transpiration boundary condition for small-amplitude motion and deformation",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-023",
+   "BND-017"
+  ]
+ },
+ {
+  "id": "BND-019",
+  "title": "Expression-defined and time-dependent boundary data",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-002"
+  ]
+ },
+ {
+  "id": "BND-020",
+  "title": "Inlet profiles from file",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-005",
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-021",
+  "title": "BC and frame ramping",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-002"
+  ]
+ },
+ {
+  "id": "BND-022",
+  "title": "Region-based initial conditions",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-023",
+  "title": "Engine fan-face (inflow) boundary condition",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-002",
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-024",
+  "title": "Engine exhaust (nozzle plenum) boundary condition",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-005"
+  ]
+ },
+ {
+  "id": "BND-025",
+  "title": "Exhaust-to-inlet mass-flow coupling",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-024",
+   "BND-023"
+  ]
+ },
+ {
+  "id": "BND-026",
+  "title": "Propulsion performance outputs",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-002"
+  ]
+ },
+ {
+  "id": "BND-027",
+  "title": "Fan-face distortion metrics",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-026"
+  ]
+ },
+ {
+  "id": "BND-028",
+  "title": "Actuator disk as a volumetric source term",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-029",
+  "title": "Actuator disk with radial load distribution from file",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-028"
+  ]
+ },
+ {
+  "id": "BND-030",
+  "title": "Blade-element-momentum (BEM) coupled actuator disk",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-029"
+  ]
+ },
+ {
+  "id": "BND-031",
+  "title": "Thrust / power / drag-minus-thrust disk targets",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-028",
+   "BND-026"
+  ]
+ },
+ {
+  "id": "BND-032",
+  "title": "Double-surface actuator-disk jump boundary on a thin disk component",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-033",
+  "title": "Fixed-CL mode",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-034",
+  "title": "Fixed-CL objective corrections and derivative outputs",
+  "p": "P2",
+  "d": "S",
+  "canonical": "ADJ-011",
+  "deps": [
+   "BND-033"
+  ]
+ },
+ {
+  "id": "BND-035",
+  "title": "Trim mode (fixed CL and CM)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-018",
+   "BND-033"
+  ]
+ },
+ {
+  "id": "BND-036",
+  "title": "Mach / alpha / beta sweep (polar) driver with warm starts",
+  "p": "P1",
+  "d": "M",
+  "canonical": "OUT-055",
+  "deps": []
+ },
+ {
+  "id": "BND-037",
+  "title": "Free-stream specification by temperature, altitude and Reynolds number",
+  "p": "P3",
+  "d": "S",
+  "canonical": "PHY-002",
+  "deps": []
+ },
+ {
+  "id": "BND-038",
+  "title": "Body-force and gravity source terms",
+  "p": "P3",
+  "d": "S",
+  "canonical": "PHY-056",
+  "deps": []
+ },
+ {
+  "id": "BND-039",
+  "title": "Axisymmetric formulation",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-040",
+  "title": "Vorticity confinement",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "PHY-056"
+  ]
+ },
+ {
+  "id": "BND-041",
+  "title": "Steady rotating reference frame",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-043",
+   "BND-017"
+  ]
+ },
+ {
+  "id": "BND-042",
+  "title": "Steady translating frame",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-043"
+  ]
+ },
+ {
+  "id": "BND-043",
+  "title": "Grid-velocity (ALE) flux infrastructure and geometric conservation",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-044",
+  "title": "Time-accurate solver infrastructure (physical time, time levels, unsteady restart)",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-045",
+  "title": "Dual time stepping (BDF1/BDF2) with FAS and Newton inner iterations",
+  "p": "P0",
+  "d": "M",
+  "canonical": "NUM-023",
+  "deps": [
+   "BND-044"
+  ]
+ },
+ {
+  "id": "BND-046",
+  "title": "Explicit global time stepping",
+  "p": "P1",
+  "d": "S",
+  "canonical": "NUM-024",
+  "deps": [
+   "BND-044"
+  ]
+ },
+ {
+  "id": "BND-047",
+  "title": "Small-cut-cell stability for explicit time-accurate integration (state redistribution)",
+  "p": "P1",
+  "d": "L",
+  "canonical": "NUM-024",
+  "deps": []
+ },
+ {
+  "id": "BND-048",
+  "title": "Time-averaged statistics and unsteady load histories",
+  "p": "P2",
+  "d": "S",
+  "canonical": "OUT-045",
+  "deps": [
+   "BND-044"
+  ]
+ },
+ {
+  "id": "BND-049",
+  "title": "Rigid-body motion in a body-fixed non-inertial frame (pitching, plunging, rotation, translation)",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-023",
+   "BND-043"
+  ]
+ },
+ {
+  "id": "BND-050",
+  "title": "Gust modelling (field-velocity method)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "NUM-023",
+   "BND-043"
+  ]
+ },
+ {
+  "id": "BND-051",
+  "title": "Harmonic balance for time-periodic flows",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "BND-049"
+  ]
+ },
+ {
+  "id": "BND-052",
+  "title": "Two-degree-of-freedom aeroelastic typical section",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-049"
+  ]
+ },
+ {
+  "id": "BND-053",
+  "title": "Six-degree-of-freedom rigid-body dynamics",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "BND-055",
+   "BND-052"
+  ]
+ },
+ {
+  "id": "BND-054",
+  "title": "Distributed and GPU overset connectivity",
+  "p": "P1",
+  "d": "L",
+  "canonical": "MSH-001",
+  "deps": []
+ },
+ {
+  "id": "BND-055",
+  "title": "Moving strand grids with dynamic overset connectivity",
+  "p": "P1",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "NUM-023",
+   "BND-043",
+   "MSH-001"
+  ]
+ },
+ {
+  "id": "BND-056",
+  "title": "Moving embedded boundaries by per-step re-cutting",
+  "p": "P2",
+  "d": "XL",
+  "canonical": "MSH-010",
+  "deps": [
+   "NUM-024",
+   "NUM-023",
+   "BND-043"
+  ]
+ },
+ {
+  "id": "BND-057",
+  "title": "Time-dependent mesh adaptation for unsteady flows",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "NUM-023"
+  ]
+ },
+ {
+  "id": "BND-058",
+  "title": "Prescribed motion from file or callback",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-049"
+  ]
+ },
+ {
+  "id": "BND-059",
+  "title": "Sliding-mesh interfaces (assessment)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "BND-055"
+  ]
+ },
+ {
+  "id": "BND-060",
+  "title": "Turbomachinery performance output",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-002"
+  ]
+ },
+ {
+  "id": "BND-061",
+  "title": "Mixing-plane interface",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "BND-011",
+   "BND-062",
+   "BND-041"
+  ]
+ },
+ {
+  "id": "BND-062",
+  "title": "Generic multizone coupling framework",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "BND-063",
+  "title": "Conjugate heat transfer coupling",
+  "p": "P3",
+  "d": "M",
+  "canonical": "PHY-063",
+  "deps": [
+   "BND-062"
+  ]
+ },
+ {
+  "id": "BND-064",
+  "title": "Per-component thermal boundary conditions for the heat solver",
+  "p": "P3",
+  "d": "S",
+  "canonical": "PHY-061",
+  "deps": []
+ },
+ {
+  "id": "BND-065",
+  "title": "Python API for coupling and scripting",
+  "p": "P2",
+  "d": "M",
+  "canonical": "OUT-070",
+  "deps": [
+   "BND-044"
+  ]
+ },
+ {
+  "id": "BND-066",
+  "title": "Fluid–structure interaction coupling (preCICE / load–displacement transfer)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "OUT-074",
+  "deps": [
+   "BND-018",
+   "MSH-010",
+   "OUT-070"
+  ]
+ },
+ {
+  "id": "BND-067",
+  "title": "Interface interpolation library (nearest, isoparametric, RBF, conservative)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "BND-062"
+  ]
+ },
+ {
+  "id": "BND-068",
+  "title": "Coupled-wall option exposure and strand-side BC parity",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-001"
+  ]
+ },
+ {
+  "id": "BND-069",
+  "title": "Near-field signature extraction for sonic boom",
+  "p": "P3",
+  "d": "S",
+  "canonical": "OUT-046",
+  "deps": []
+ },
+ {
+  "id": "BND-070",
+  "title": "User-extensible boundary-condition hook",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "BND-019"
+  ]
+ },
+ {
+  "id": "ADJ-001",
+  "title": "Finite-difference remesh gradient check driver",
+  "p": "P0",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-002",
+  "title": "Reverse-mode cut-cell geometry linearisation (all-vertex surface sensitivity)",
+  "p": "P0",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "ADJ-003"
+  ]
+ },
+ {
+  "id": "ADJ-003",
+  "title": "Analytic geometric partial of the residual",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-004",
+  "title": "Distributed cut-cell sensitivity",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-002"
+  ]
+ },
+ {
+  "id": "ADJ-005",
+  "title": "Batched multi-direction forward shape tangents",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-006",
+  "title": "Surface sensitivity output",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-002"
+  ]
+ },
+ {
+  "id": "ADJ-007",
+  "title": "Limiter-consistent shape sensitivities at second order",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-003"
+  ]
+ },
+ {
+  "id": "ADJ-008",
+  "title": "Sensitivities for sensors, bounded selectors and ratio functionals",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-003"
+  ]
+ },
+ {
+  "id": "ADJ-009",
+  "title": "Robust handling of cut-topology events in linearisation",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-002"
+  ]
+ },
+ {
+  "id": "ADJ-010",
+  "title": "Analytic free-stream sensitivities",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-011",
+  "title": "Fixed-lift mode and its adjoint correction",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-012",
+  "title": "Tangent-linear (direct differentiation) mode",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-003"
+  ]
+ },
+ {
+  "id": "ADJ-013",
+  "title": "Iteration-error correction of functionals",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-014",
+  "title": "Design-variable abstraction and parameterisation Jacobian",
+  "p": "P0",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-015",
+  "title": "Global rigid and scaling design variables per component",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-014"
+  ]
+ },
+ {
+  "id": "ADJ-016",
+  "title": "Free-form deformation boxes on the triangulation",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "ADJ-014"
+  ]
+ },
+ {
+  "id": "ADJ-017",
+  "title": "Analytic 2D airfoil design variables",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-014"
+  ]
+ },
+ {
+  "id": "ADJ-018",
+  "title": "Mode-file and user displacement-basis design variables",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-014"
+  ]
+ },
+ {
+  "id": "ADJ-019",
+  "title": "Linearised component intersection",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "ADJ-014",
+   "ADJ-015"
+  ]
+ },
+ {
+  "id": "ADJ-020",
+  "title": "CAD-based parameterisation interface",
+  "p": "P2",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "ADJ-014",
+   "ADJ-018"
+  ]
+ },
+ {
+  "id": "ADJ-021",
+  "title": "Deformed-surface validity checks and intersection prevention",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-016"
+  ]
+ },
+ {
+  "id": "ADJ-022",
+  "title": "Surface gradient (Sobolev) smoothing",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-006"
+  ]
+ },
+ {
+  "id": "ADJ-023",
+  "title": "Sharp-edge sensitivity treatment",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-006"
+  ]
+ },
+ {
+  "id": "ADJ-024",
+  "title": "Exact geometric functionals with analytic gradients",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-014"
+  ]
+ },
+ {
+  "id": "ADJ-025",
+  "title": "Point-thickness and clearance constraints",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-024"
+  ]
+ },
+ {
+  "id": "ADJ-026",
+  "title": "Inverse-design surface pressure objective",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-027",
+  "title": "Reconstructed off-body pressure sensors and near-field signatures",
+  "p": "P2",
+  "d": "M",
+  "canonical": "OUT-046",
+  "deps": []
+ },
+ {
+  "id": "ADJ-028",
+  "title": "Composite objectives with sensor and state terms",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-029",
+  "title": "Custom objective expressions",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-028"
+  ]
+ },
+ {
+  "id": "ADJ-030",
+  "title": "Constraint aggregation functionals",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-026"
+  ]
+ },
+ {
+  "id": "ADJ-031",
+  "title": "Internal-flow surface objectives",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-032",
+  "title": "Heat-equation functionals and adjoint",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-033",
+  "title": "Optimisation driver with design cache",
+  "p": "P0",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "ADJ-002",
+   "ADJ-014",
+   "ADJ-004"
+  ]
+ },
+ {
+  "id": "ADJ-034",
+  "title": "Python API bindings",
+  "p": "P2",
+  "d": "L",
+  "canonical": "OUT-070",
+  "deps": [
+   "ADJ-033"
+  ]
+ },
+ {
+  "id": "ADJ-035",
+  "title": "Warm start across non-nested design meshes",
+  "p": "P1",
+  "d": "M",
+  "canonical": "MSH-026",
+  "deps": []
+ },
+ {
+  "id": "ADJ-036",
+  "title": "Mesh adaptation in the design loop",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "MSH-026",
+   "ADJ-033"
+  ]
+ },
+ {
+  "id": "ADJ-037",
+  "title": "Gradient-noise control for remeshed designs",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-033"
+  ]
+ },
+ {
+  "id": "ADJ-038",
+  "title": "Multipoint design",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-033"
+  ]
+ },
+ {
+  "id": "ADJ-039",
+  "title": "Error-aware optimisation using corrected functionals",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-036"
+  ]
+ },
+ {
+  "id": "ADJ-040",
+  "title": "Design tutorial and benchmark cases",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-016",
+   "ADJ-033",
+   "ADJ-017"
+  ]
+ },
+ {
+  "id": "ADJ-041",
+  "title": "Kernel-local forward AD for face and point Jacobians",
+  "p": "P1",
+  "d": "M",
+  "canonical": "PHY-003",
+  "deps": []
+ },
+ {
+  "id": "ADJ-042",
+  "title": "Adjoint coverage for all residual features",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "PHY-003"
+  ]
+ },
+ {
+  "id": "ADJ-043",
+  "title": "Adjoint consistency CI gate",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-044",
+  "title": "Multiple right-hand-side and recycled Krylov adjoint solves",
+  "p": "P2",
+  "d": "M",
+  "canonical": "NUM-033",
+  "deps": []
+ },
+ {
+  "id": "ADJ-045",
+  "title": "Quasi-Newton acceleration of the dual fixed-point iteration",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-046",
+  "title": "Device-resident distributed adjoint preconditioning",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-047",
+  "title": "Adjoint robustness for transonic flows",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "ADJ-007"
+  ]
+ },
+ {
+  "id": "ADJ-048",
+  "title": "Adjoint restart files",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-049",
+  "title": "Viscous adjoint (laminar Navier–Stokes)",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "PHY-003"
+  ]
+ },
+ {
+  "id": "ADJ-050",
+  "title": "Fully linearised turbulence-model adjoint (no frozen turbulence)",
+  "p": "P1",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "ADJ-049"
+  ]
+ },
+ {
+  "id": "ADJ-051",
+  "title": "Strand and overset adjoint",
+  "p": "P2",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "ADJ-002"
+  ]
+ },
+ {
+  "id": "ADJ-052",
+  "title": "Unsteady adjoint with checkpointing",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-053",
+  "title": "Multiphysics coupled adjoint (conjugate heat transfer)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "ADJ-032"
+  ]
+ },
+ {
+  "id": "ADJ-054",
+  "title": "Anisotropic output-based adaptation",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-055",
+  "title": "Mesh coarsening in adaptation",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-056",
+  "title": "Feature-based metric criterion for comparison",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-057",
+  "title": "Error-estimate effectivity verification suite",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-058",
+  "title": "Sensitivity error estimate",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "ADJ-002",
+   "ADJ-036"
+  ]
+ },
+ {
+  "id": "ADJ-059",
+  "title": "Device-resident marking",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-060",
+  "title": "Heat-solver adaptation",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-032"
+  ]
+ },
+ {
+  "id": "ADJ-061",
+  "title": "Gradient and design-history outputs",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-014"
+  ]
+ },
+ {
+  "id": "ADJ-062",
+  "title": "Adjoint field visualisation outputs",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "ADJ-063",
+  "title": "Design workflow documentation",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-033"
+  ]
+ },
+ {
+  "id": "ADJ-064",
+  "title": "Freestream and shape sensitivity in chex_adapt",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "ADJ-002"
+  ]
+ },
+ {
+  "id": "MSH-001",
+  "title": "Distributed overset connectivity",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "MSH-002"
+  ]
+ },
+ {
+  "id": "MSH-002",
+  "title": "Distributed strand mesh",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-003",
+  "title": "Distributed anisotropic (directional) refinement",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-004",
+  "title": "Wall distance field for cut-cell and strand meshes",
+  "p": "P1",
+  "d": "M",
+  "canonical": "PHY-004",
+  "deps": []
+ },
+ {
+  "id": "MSH-005",
+  "title": "Periodic connectivity for the octree",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-006",
+  "title": "Cut-cell mesh quality report",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-007",
+  "title": "Proximity / gap refinement",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-008",
+  "title": "Refinement regions beyond boxes; sizing-field input",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-009",
+  "title": "Error-prioritised and symmetry-preserving budget clamping",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-010",
+  "title": "Moving-geometry re-cut on a fixed or adapting octree",
+  "p": "P2",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "MSH-001"
+  ]
+ },
+ {
+  "id": "MSH-011",
+  "title": "Device-side exact clipping",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-012",
+  "title": "Wider cell keys (deeper trees on large domains)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-013",
+  "title": "Human-readable patch and component names",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-014",
+  "title": "CAD geometry input",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-015",
+  "title": "Native readers for more surface formats and compressed inputs",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-016",
+  "title": "CGNS export of cut-cell meshes and solutions",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-017",
+  "title": "OpenFOAM polyMesh export",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-018",
+  "title": "Tecplot volume and surface output",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-019",
+  "title": "Surface solution as Cart3D .triq and CSV",
+  "p": "P3",
+  "d": "S",
+  "canonical": "OUT-028",
+  "deps": []
+ },
+ {
+  "id": "MSH-020",
+  "title": "Import of external body-fitted near-body grids (CGNS/SU2) for overset",
+  "p": "P2",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "MSH-001",
+   "MSH-022"
+  ]
+ },
+ {
+  "id": "MSH-021",
+  "title": "CGNS (and SU2-format) volume-mesh reader",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-022",
+  "title": "Unstructured near-body FV block",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "MSH-021"
+  ]
+ },
+ {
+  "id": "MSH-023",
+  "title": "General unstructured mesh path (full solver on imported meshes)",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "MSH-025",
+   "MSH-022"
+  ]
+ },
+ {
+  "id": "MSH-024",
+  "title": "Graph partitioner option for imported meshes",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "MSH-021"
+  ]
+ },
+ {
+  "id": "MSH-025",
+  "title": "Agglomeration multigrid for unstructured blocks",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "MSH-022"
+  ]
+ },
+ {
+  "id": "MSH-026",
+  "title": "Restart onto a non-nested mesh (general solution transfer)",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-027",
+  "title": "Surface-to-surface interpolation for coupling (FSI, CHT, external codes)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "BND-067",
+  "deps": [
+   "OUT-070"
+  ]
+ },
+ {
+  "id": "MSH-028",
+  "title": "Measured-cost load-balancing weights",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-029",
+  "title": "Partition quality report",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-030",
+  "title": "AMD HIP and Intel SYCL backends",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "MSH-055"
+  ]
+ },
+ {
+  "id": "MSH-031",
+  "title": "Kokkos-Tools / NVTX profiling regions",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-032",
+  "title": "Hybrid MPI+threads placement guidance and checks",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-033",
+  "title": "Single-shared-file parallel output (MPI-IO / parallel HDF5)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-034",
+  "title": "Configuration deprecation aliases and migration tool",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-035",
+  "title": "Machine-readable config schema and generated reference docs",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-036",
+  "title": "Structured --dump-config output and config embedded in outputs",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "MSH-048"
+  ]
+ },
+ {
+  "id": "MSH-037",
+  "title": "Dry-run / estimate mode",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-038",
+  "title": "Python config and run helpers",
+  "p": "P3",
+  "d": "S",
+  "canonical": "OUT-068",
+  "deps": [
+   "MSH-035"
+  ]
+ },
+ {
+  "id": "MSH-039",
+  "title": "Volume output field selection",
+  "p": "P2",
+  "d": "S",
+  "canonical": "OUT-031",
+  "deps": []
+ },
+ {
+  "id": "MSH-040",
+  "title": "Multiblock / collection files (.vtm, .pvd)",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-041",
+  "title": "Multi-rank strand and coarse-level outputs",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "MSH-002"
+  ]
+ },
+ {
+  "id": "MSH-042",
+  "title": "In-situ visualisation and staging (Catalyst 2 / ADIOS2)",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-043",
+  "title": "Named-field extensible checkpoint state",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-044",
+  "title": "Backward-compatible readers for previous schema versions",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "MSH-043"
+  ]
+ },
+ {
+  "id": "MSH-045",
+  "title": "Retire or bound the legacy single-file checkpoint",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-046",
+  "title": "Restart portability across precision",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "MSH-043"
+  ]
+ },
+ {
+  "id": "MSH-047",
+  "title": "CMake install, export targets and package config",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-048",
+  "title": "Version and build provenance",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-049",
+  "title": "Docker images for users",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "MSH-047"
+  ]
+ },
+ {
+  "id": "MSH-050",
+  "title": "Spack package and conda-forge recipe",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "MSH-047",
+   "MSH-048"
+  ]
+ },
+ {
+  "id": "MSH-051",
+  "title": "Python bindings for mesher and solver",
+  "p": "P2",
+  "d": "L",
+  "canonical": "OUT-070",
+  "deps": [
+   "MSH-047"
+  ]
+ },
+ {
+  "id": "MSH-052",
+  "title": "External-dependency build switches (use system Kokkos, fmt, toml++)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-053",
+  "title": "Release process",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "MSH-048"
+  ]
+ },
+ {
+  "id": "MSH-054",
+  "title": "Tolerance-based stored-reference regression suite",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-055",
+  "title": "GPU execution in CI",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-056",
+  "title": "ThreadSanitizer job",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-057",
+  "title": "Windows, macOS and aarch64 CI",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-058",
+  "title": "CI for external contributors (forks)",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-059",
+  "title": "clang-format, clang-tidy, pre-commit and CodeQL",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-060",
+  "title": "Code coverage reporting",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-061",
+  "title": "Fuzzing of file readers and the config parser",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-062",
+  "title": "Performance regression tracking",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "MSH-054"
+  ]
+ },
+ {
+  "id": "MSH-063",
+  "title": "Large-rank-count MPI test tier",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-064",
+  "title": "Fix stale I/O developer documentation",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-065",
+  "title": "Hosted documentation site",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-066",
+  "title": "Tutorial gallery matching SU2 QuickStart and V&V cases",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-067",
+  "title": "\"Coming from SU2 / Cart3D\" guide",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-068",
+  "title": "Atomic and rotating history CSVs",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-069",
+  "title": "Mesh-only digest and summary in machine-readable form",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "MSH-070",
+  "title": "Graceful signal handling and wall-clock-limit checkpoint",
+  "p": "P2",
+  "d": "S",
+  "canonical": "OUT-010",
+  "deps": []
+ },
+ {
+  "id": "MSH-071",
+  "title": "Mixed-precision storage option for large linear-algebra blocks (infrastructure only)",
+  "p": "P3",
+  "d": "M",
+  "canonical": "NUM-040",
+  "deps": []
+ },
+ {
+  "id": "OUT-001",
+  "title": "History field registry",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-002",
+  "title": "Per-equation residual norms in history",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-003",
+  "title": "Solver diagnostics in history",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-004",
+  "title": "Configurable screen output",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-005",
+  "title": "Configurable history file",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-006",
+  "title": "List available output fields",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-007",
+  "title": "Machine-readable output manifest",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-008",
+  "title": "Cauchy convergence on coefficients",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-009",
+  "title": "Multi-criteria stop, NaN guard and minimum cycles",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-008"
+  ]
+ },
+ {
+  "id": "OUT-010",
+  "title": "Graceful stop by signal or stop file in all programs",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-011",
+  "title": "Wall-clock budget with checkpoint",
+  "p": "P2",
+  "d": "S",
+  "canonical": "OUT-010",
+  "deps": []
+ },
+ {
+  "id": "OUT-012",
+  "title": "End-of-run convergence summary",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-008"
+  ]
+ },
+ {
+  "id": "OUT-013",
+  "title": "Forces breakdown report",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-014",
+  "title": "Per-component moment centres and reference values",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-015",
+  "title": "Axis systems and derived aerodynamic coefficients",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-016",
+  "title": "Momentum and viscous force split framework",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-017",
+  "title": "Dimensional loads and units",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-013"
+  ]
+ },
+ {
+  "id": "OUT-018",
+  "title": "Exact sectional loads and span loading",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-019",
+  "title": "In-solver exact surface Cp sections",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-020",
+  "title": "Component groups",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-014"
+  ]
+ },
+ {
+  "id": "OUT-021",
+  "title": "Unified loads for strand and overset runs",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-022",
+  "title": "Cheap monitor outputs in chex_adapt",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-023",
+  "title": "Target-lift (fixed-CL) mode",
+  "p": "P1",
+  "d": "M",
+  "canonical": "BND-033",
+  "deps": [
+   "OUT-008"
+  ]
+ },
+ {
+  "id": "OUT-024",
+  "title": "Control-volume momentum balance check",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-025",
+  "title": "Far-field drag decomposition",
+  "p": "P2",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "OUT-024",
+   "OUT-030"
+  ]
+ },
+ {
+  "id": "OUT-026",
+  "title": "Spurious entropy diagnostics",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-027",
+  "title": "Reconstructed wall-state surface fields",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-028",
+  "title": "Wall surface CSV for the Cartesian solver",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-027"
+  ]
+ },
+ {
+  "id": "OUT-029",
+  "title": "Periodic surface and post-processing output",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-030",
+  "title": "Derived volume output fields",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-031",
+  "title": "Volume output field selection",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-030"
+  ]
+ },
+ {
+  "id": "OUT-032",
+  "title": "Residual and diagnostic fields in periodic volume files",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-031"
+  ]
+ },
+ {
+  "id": "OUT-033",
+  "title": "History-level custom expressions",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-034",
+  "title": "Device expression evaluator",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-035",
+  "title": "Surface integrals and averages of expressions",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-034",
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-036",
+  "title": "Volume integrals and extrema of expressions",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-034",
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-037",
+  "title": "General probes (any expression)",
+  "p": "P1",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-034"
+  ]
+ },
+ {
+  "id": "OUT-038",
+  "title": "High-order probe interpolation",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-037"
+  ]
+ },
+ {
+  "id": "OUT-039",
+  "title": "Probe sets from file",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-037"
+  ]
+ },
+ {
+  "id": "OUT-040",
+  "title": "Custom-output macros",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-033"
+  ]
+ },
+ {
+  "id": "OUT-041",
+  "title": "Analysis planes and flow-quality metrics",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-035"
+  ]
+ },
+ {
+  "id": "OUT-042",
+  "title": "Engine-face distortion descriptors",
+  "p": "P3",
+  "d": "M",
+  "canonical": "BND-027",
+  "deps": [
+   "OUT-041"
+  ]
+ },
+ {
+  "id": "OUT-043",
+  "title": "Windowed statistics",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-044",
+  "title": "Iterative-convergence uncertainty",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-043"
+  ]
+ },
+ {
+  "id": "OUT-045",
+  "title": "Time-averaged outputs for unsteady runs",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-001",
+   "OUT-043"
+  ]
+ },
+ {
+  "id": "OUT-046",
+  "title": "Near-field signature and equivalent area",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-037",
+   "OUT-038"
+  ]
+ },
+ {
+  "id": "OUT-047",
+  "title": "Sonic-boom propagation export",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-046"
+  ]
+ },
+ {
+  "id": "OUT-048",
+  "title": "FW-H acoustic analogy",
+  "p": "P3",
+  "d": "XL",
+  "canonical": "",
+  "deps": [
+   "OUT-028",
+   "OUT-037"
+  ]
+ },
+ {
+  "id": "OUT-049",
+  "title": "Spectral analysis tool for probe histories",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-050",
+  "title": "Engine and actuator-disk performance outputs",
+  "p": "P3",
+  "d": "M",
+  "canonical": "BND-026",
+  "deps": [
+   "OUT-016"
+  ]
+ },
+ {
+  "id": "OUT-051",
+  "title": "Rotor and propeller performance outputs",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-014"
+  ]
+ },
+ {
+  "id": "OUT-052",
+  "title": "Heat-solver outputs",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-053",
+  "title": "Buffet and separation sensors",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-054",
+  "title": "Case runner and run management tool",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-007"
+  ]
+ },
+ {
+  "id": "OUT-055",
+  "title": "Polar and Mach sweep driver",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-061",
+   "OUT-054"
+  ]
+ },
+ {
+  "id": "OUT-056",
+  "title": "Derivative-enhanced polars",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-055"
+  ]
+ },
+ {
+  "id": "OUT-057",
+  "title": "Finite-difference verification script",
+  "p": "P2",
+  "d": "S",
+  "canonical": "ADJ-001",
+  "deps": [
+   "OUT-054"
+  ]
+ },
+ {
+  "id": "OUT-058",
+  "title": "Parameter studies and sampling plans",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-054"
+  ]
+ },
+ {
+  "id": "OUT-059",
+  "title": "Post-process-only program from a checkpoint",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-060",
+  "title": "Start from a solution on a different mesh",
+  "p": "P1",
+  "d": "M",
+  "canonical": "MSH-026",
+  "deps": []
+ },
+ {
+  "id": "OUT-061",
+  "title": "Checkpoint metadata for continuation",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-062",
+  "title": "History plotting and live monitor",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-007"
+  ]
+ },
+ {
+  "id": "OUT-063",
+  "title": "Surface tool: multi-rank and VTKHDF input",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-064",
+  "title": "Cut-plane tool fixes and exact in-solver slices",
+  "p": "P1",
+  "d": "M",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-065",
+  "title": "Grid-convergence study tool",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-054"
+  ]
+ },
+ {
+  "id": "OUT-066",
+  "title": "Experimental-data comparison tool",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-019"
+  ]
+ },
+ {
+  "id": "OUT-067",
+  "title": "HPC job templates",
+  "p": "P3",
+  "d": "S",
+  "canonical": "",
+  "deps": [
+   "OUT-054"
+  ]
+ },
+ {
+  "id": "OUT-068",
+  "title": "Python config utilities",
+  "p": "P2",
+  "d": "S",
+  "canonical": "",
+  "deps": []
+ },
+ {
+  "id": "OUT-069",
+  "title": "In-process C++ driver API",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "OUT-001"
+  ]
+ },
+ {
+  "id": "OUT-070",
+  "title": "Python bindings",
+  "p": "P1",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "OUT-069"
+  ]
+ },
+ {
+  "id": "OUT-071",
+  "title": "Zero-copy array access (host and device)",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-070"
+  ]
+ },
+ {
+  "id": "OUT-072",
+  "title": "Per-cycle Python callbacks",
+  "p": "P2",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-070"
+  ]
+ },
+ {
+  "id": "OUT-073",
+  "title": "User-defined source terms and field overrides",
+  "p": "P2",
+  "d": "M",
+  "canonical": "PHY-056",
+  "deps": [
+   "OUT-034",
+   "OUT-069"
+  ]
+ },
+ {
+  "id": "OUT-074",
+  "title": "External coupling interface",
+  "p": "P3",
+  "d": "L",
+  "canonical": "",
+  "deps": [
+   "OUT-069"
+  ]
+ },
+ {
+  "id": "OUT-075",
+  "title": "ML data hooks and training-data export",
+  "p": "P3",
+  "d": "M",
+  "canonical": "",
+  "deps": [
+   "OUT-054",
+   "OUT-031",
+   "OUT-070"
+  ]
+ },
+ {
+  "id": "OUT-076",
+  "title": "Workflow tutorials",
+  "p": "P2",
+  "d": "S",
+  "canonical": "MSH-066",
+  "deps": [
+   "OUT-054",
+   "OUT-055",
+   "OUT-070"
+  ]
+ }
+]
