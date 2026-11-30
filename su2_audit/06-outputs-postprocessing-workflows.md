@@ -374,7 +374,8 @@ Items are grouped by theme. Priority reflects value to Chex's current user base:
 
 <a id="OUT-014"></a>
 
-### OUT-014 · Per-component moment centres and reference values
+### ✅ OUT-014 · Per-component moment centres and reference values
+- **Status:** ✅ 2026-12-01: Per-component centres, references and names landed upstream as `[[geometry.family]]` (chex #147, after this audit); the remaining family hinge axis and `reference_span` are in [chex PR #185](https://github.com/ankithadas/chex/pull/185).
 - **Priority:** P1 (high)
 - **Difficulty:** S (days)
 - **Depends on:** none

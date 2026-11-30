@@ -223,7 +223,8 @@ turbomachinery last.
 
 <a id="BND-008"></a>
 
-### BND-008 · Supersonic outlet alias and outlet validation
+### ✅ BND-008 · Supersonic outlet alias and outlet validation
+- **Status:** ✅ 2026-12-01: `supersonic_outlet` alias and the end-of-run `extrapolate`-side check in [chex PR #184](https://github.com/ankithadas/chex/pull/184).
 - **Priority:** P3
 - **Difficulty:** S
 - **Depends on:** none

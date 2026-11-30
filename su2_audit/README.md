@@ -34,6 +34,18 @@ Each area file has (1) a **Core differences** section, with prose and feature ta
 
 ---
 
+## Progress log
+
+Items ticked off so far. A done item is marked ✅ in the master backlog and in its area file, with a status line under its heading. Tick one off with `python mark_done.py ID "status"`.
+
+| Date | Item | Status |
+|---|---|---|
+| 2026-12-01 | [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | Docs fixed and `scripts/check_docs_freshness.py` added in [chex PR #183](https://github.com/ankithadas/chex/pull/183). CI wiring of the check left out (shallow checkout; 145/153 pages currently stale). |
+| 2026-12-01 | [BND-008](03-boundary-conditions-unsteady-motion.md#BND-008) | `supersonic_outlet` alias and the end-of-run `extrapolate`-side check in [chex PR #184](https://github.com/ankithadas/chex/pull/184). |
+| 2026-12-01 | [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | Per-component centres, references and names landed upstream as `[[geometry.family]]` (chex #147, after this audit); the remaining family hinge axis and `reference_span` are in [chex PR #185](https://github.com/ankithadas/chex/pull/185). |
+
+---
+
 ## 1. Executive summary
 
 **The two codes are built for different jobs.** SU2 is a broad, CPU-based multiphysics platform that runs on a mesh it is given: vertex-centred, edge-based, second order, with automatic differentiation of everything. Chex is a narrow, deep Cart3D-style system: an exact cut-cell octree **mesher** with Kokkos GPU solvers, high-order inviscid finite volumes, a hand-derived GPU adjoint and output-based adaptation. Almost every gap is **breadth**. In almost every area Chex already has, its implementation is as good as or better than SU2's.
@@ -421,7 +433,7 @@ These deliver the most per unit of effort. Some depend on a foundation item, sho
 | [MSH-047](05-meshing-parallel-io-infrastructure.md#MSH-047) | CMake install, export targets and package config | MSH | P1 | — |
 | [MSH-048](05-meshing-parallel-io-infrastructure.md#MSH-048) | Version and build provenance | MSH | P1 | — |
 | [MSH-055](05-meshing-parallel-io-infrastructure.md#MSH-055) | GPU execution in CI | MSH | P1 | — |
-| [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | Fix stale I/O developer documentation | MSH | P1 | — |
+| [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | ✅ Fix stale I/O developer documentation | MSH | P1 | — |
 | [NUM-001](02-numerical-methods.md#NUM-001) | Roe flux with entropy fix and dissipation scaling | NUM | P1 | — |
 | [NUM-012](02-numerical-methods.md#NUM-012) | Venkatakrishnan–Wang limiter with a dimensionless epsilon | NUM | P1 | — |
 | [OUT-002](06-outputs-postprocessing-workflows.md#OUT-002) | Per-equation residual norms in history | OUT | P1 | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) |
@@ -432,7 +444,7 @@ These deliver the most per unit of effort. Some depend on a foundation item, sho
 | [OUT-008](06-outputs-postprocessing-workflows.md#OUT-008) | Cauchy convergence on coefficients | OUT | P1 | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) |
 | [OUT-010](06-outputs-postprocessing-workflows.md#OUT-010) | Graceful stop by signal or stop file in all programs | OUT | P1 | — |
 | [OUT-013](06-outputs-postprocessing-workflows.md#OUT-013) | Forces breakdown report | OUT | P1 | — |
-| [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | Per-component moment centres and reference values | OUT | P1 | — |
+| [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | ✅ Per-component moment centres and reference values | OUT | P1 | — |
 | [OUT-015](06-outputs-postprocessing-workflows.md#OUT-015) | Axis systems and derived aerodynamic coefficients | OUT | P1 | — |
 | [OUT-022](06-outputs-postprocessing-workflows.md#OUT-022) | Cheap monitor outputs in chex_adapt | OUT | P1 | — |
 | [OUT-026](06-outputs-postprocessing-workflows.md#OUT-026) | Spurious entropy diagnostics | OUT | P1 | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) |
@@ -507,7 +519,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [MSH-047](05-meshing-parallel-io-infrastructure.md#MSH-047) | CMake install, export targets and package config | MSH | P1 | S | — |  |
 | [MSH-048](05-meshing-parallel-io-infrastructure.md#MSH-048) | Version and build provenance | MSH | P1 | S | — |  |
 | [MSH-055](05-meshing-parallel-io-infrastructure.md#MSH-055) | GPU execution in CI | MSH | P1 | S | — |  |
-| [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | Fix stale I/O developer documentation | MSH | P1 | S | — |  |
+| [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | ✅ Fix stale I/O developer documentation | MSH | P1 | S | — |  |
 | [NUM-001](02-numerical-methods.md#NUM-001) | Roe flux with entropy fix and dissipation scaling | NUM | P1 | S | — | [PHY-072](01-physics-and-solver-types.md#PHY-072) |
 | [NUM-012](02-numerical-methods.md#NUM-012) | Venkatakrishnan–Wang limiter with a dimensionless epsilon | NUM | P1 | S | — |  |
 | [OUT-002](06-outputs-postprocessing-workflows.md#OUT-002) | Per-equation residual norms in history | OUT | P1 | S | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) | [NUM-050](02-numerical-methods.md#NUM-050) |
@@ -518,7 +530,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [OUT-008](06-outputs-postprocessing-workflows.md#OUT-008) | Cauchy convergence on coefficients | OUT | P1 | S | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) | [NUM-049](02-numerical-methods.md#NUM-049) |
 | [OUT-010](06-outputs-postprocessing-workflows.md#OUT-010) | Graceful stop by signal or stop file in all programs | OUT | P1 | S | — | [MSH-070](05-meshing-parallel-io-infrastructure.md#MSH-070), [OUT-011](06-outputs-postprocessing-workflows.md#OUT-011) |
 | [OUT-013](06-outputs-postprocessing-workflows.md#OUT-013) | Forces breakdown report | OUT | P1 | S | — |  |
-| [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | Per-component moment centres and reference values | OUT | P1 | S | — |  |
+| [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | ✅ Per-component moment centres and reference values | OUT | P1 | S | — |  |
 | [OUT-015](06-outputs-postprocessing-workflows.md#OUT-015) | Axis systems and derived aerodynamic coefficients | OUT | P1 | S | — |  |
 | [OUT-022](06-outputs-postprocessing-workflows.md#OUT-022) | Cheap monitor outputs in chex_adapt | OUT | P1 | S | — |  |
 | [OUT-026](06-outputs-postprocessing-workflows.md#OUT-026) | Spurious entropy diagnostics | OUT | P1 | S | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) |  |
@@ -731,7 +743,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [ADJ-059](04-adjoint-design-adaptation.md#ADJ-059) | Device-resident marking | ADJ | P3 | S | — |  |
 | [ADJ-060](04-adjoint-design-adaptation.md#ADJ-060) | Heat-solver adaptation | ADJ | P3 | S | [ADJ-032](04-adjoint-design-adaptation.md#ADJ-032) |  |
 | [BND-004](03-boundary-conditions-unsteady-motion.md#BND-004) | 2D far-field point-vortex correction | BND | P3 | S | [BND-003](03-boundary-conditions-unsteady-motion.md#BND-003) |  |
-| [BND-008](03-boundary-conditions-unsteady-motion.md#BND-008) | Supersonic outlet alias and outlet validation | BND | P3 | S | — |  |
+| [BND-008](03-boundary-conditions-unsteady-motion.md#BND-008) | ✅ Supersonic outlet alias and outlet validation | BND | P3 | S | — |  |
 | [BND-012](03-boundary-conditions-unsteady-motion.md#BND-012) | Radial-equilibrium outlet | BND | P3 | S | [BND-011](03-boundary-conditions-unsteady-motion.md#BND-011) |  |
 | [BND-022](03-boundary-conditions-unsteady-motion.md#BND-022) | Region-based initial conditions | BND | P3 | S | — |  |
 | [BND-027](03-boundary-conditions-unsteady-motion.md#BND-027) | Fan-face distortion metrics | BND | P3 | S | [BND-026](03-boundary-conditions-unsteady-motion.md#BND-026) | [OUT-042](06-outputs-postprocessing-workflows.md#OUT-042) |

@@ -920,7 +920,8 @@ Priorities are relative to this scope. Items are grouped by area, but each item 
 
 <a id="MSH-064"></a>
 
-### MSH-064 · Fix stale I/O developer documentation
+### ✅ MSH-064 · Fix stale I/O developer documentation
+- **Status:** ✅ 2026-12-01: Docs fixed and `scripts/check_docs_freshness.py` added in [chex PR #183](https://github.com/ankithadas/chex/pull/183). CI wiring of the check left out (shallow checkout; 145/153 pages currently stale).
 - **Priority:** P1
 - **Difficulty:** S
 - **Depends on:** none
