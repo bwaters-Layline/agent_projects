@@ -4,7 +4,18 @@
 **Compared:** SU2 v8.6.0 "Harrier" (`pr_su2/SU2`, commit `6c0e5c5`, a develop-era tree with some features newer than the release) and Chex 0.1.0 (`pr_su2/chex`, commit `5af7fa63`).
 **Purpose:** to set out the core differences between the two codes and give an exhaustive, prioritised backlog of what Chex should implement, borrowing from SU2 where SU2 has something worth borrowing. Both repositories were read only.
 
-This is a planning document, so it lives outside `chex/docs/`. Chex's [writing rules](../chex/docs/dev/writing-docs.md) keep roadmap prose out of the built docs.
+This is a planning document, so it lives outside `chex/docs/`. Chex's [writing rules](../../chex/docs/dev/writing-docs.md) keep roadmap prose out of the built docs.
+
+**Reconciled with upstream on 2026-12-01** (Chex `main` at `d056d91b`). Since the audited commit, Chex has gained:
+
+- `[[euler.surface_bc]]` powered components: state, stagnation, back-pressure, velocity with mass-flow steering, and mass-flow conditions, with per-component flow integrals;
+- `[euler.target_cl]` fixed-CL trimming;
+- `[euler.unsteady]` BDF1/2 dual time stepping;
+- the `equivalent_area` near-field sensor;
+- free-stream input as Mach, α and β;
+- `[[geometry.family]]` component families.
+
+The affected items are ticked ✅ or 🟡 in the [progress log](#progress-log) and the master backlog, with notes on what remains. The prose in sections 1–4 still describes Chex as audited, so where it says Chex has no time accuracy, no fixed-CL mode, or slip walls only, the progress log is current.
 
 ## How to read this
 
@@ -36,13 +47,35 @@ Each area file has (1) a **Core differences** section, with prose and feature ta
 
 ## Progress log
 
-Items ticked off so far. A done item is marked ✅ in the master backlog and in its area file, with a status line under its heading. Tick one off with `python mark_done.py ID "status"`.
+Items ticked off so far: ✅ done, 🟡 partly done. Each is marked in the master backlog and in its area file, with a status line under its heading. Tick one off with `python mark_done.py ID "status" [--partial]`.
 
 | Date | Item | Status |
 |---|---|---|
-| 2026-12-01 | [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | Docs fixed and `scripts/check_docs_freshness.py` added in [chex PR #183](https://github.com/ankithadas/chex/pull/183). CI wiring of the check left out (shallow checkout; 145/153 pages currently stale). |
-| 2026-12-01 | [BND-008](03-boundary-conditions-unsteady-motion.md#BND-008) | `supersonic_outlet` alias and the end-of-run `extrapolate`-side check in [chex PR #184](https://github.com/ankithadas/chex/pull/184). |
-| 2026-12-01 | [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | Per-component centres, references and names landed upstream as `[[geometry.family]]` (chex #147, after this audit); the remaining family hinge axis and `reference_span` are in [chex PR #185](https://github.com/ankithadas/chex/pull/185). |
+| 2026-12-01 | ✅ [MSH-064](05-meshing-parallel-io-infrastructure.md#MSH-064) | Docs fixed and `scripts/check_docs_freshness.py` added in [chex PR #183](https://github.com/ankithadas/chex/pull/183). CI wiring of the check left out (shallow checkout; 145/153 pages currently stale). |
+| 2026-12-01 | ✅ [BND-008](03-boundary-conditions-unsteady-motion.md#BND-008) | `supersonic_outlet` alias and the end-of-run `extrapolate`-side check in [chex PR #184](https://github.com/ankithadas/chex/pull/184). |
+| 2026-12-01 | ✅ [OUT-014](06-outputs-postprocessing-workflows.md#OUT-014) | Per-component centres, references and names landed upstream as `[[geometry.family]]` (chex #147, after this audit); the remaining family hinge axis and `reference_span` are in [chex PR #185](https://github.com/ankithadas/chex/pull/185). |
+| 2026-12-01 | ✅ [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) | Upstream: `[[euler.surface_bc]]` (chex #150, #152) applies state, stagnation, back_pressure, velocity and mass_flow conditions to named geometry components. |
+| 2026-12-01 | ✅ [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | Upstream: `[[euler.surface_bc]]` (chex #150, #152) takes per-component parameters; `EulerSurfaceFlows` integrates mass, momentum and energy per component, and `component_<id>_mass_flow` joins the loads columns. |
+| 2026-12-01 | ✅ [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) | Upstream: `stagnation` (Cart3D `PowerStagBC`) in `[[euler.surface_bc]]` (chex #150, #152): p_t, T_t, inflow along the component normal. |
+| 2026-12-01 | ✅ [BND-006](03-boundary-conditions-unsteady-motion.md#BND-006) | Upstream: `mass_flow` (Cart3D `PowerMFRBC`) in `[[euler.surface_bc]]` (chex #150, #152). |
+| 2026-12-01 | ✅ [BND-009](03-boundary-conditions-unsteady-motion.md#BND-009) | Components: `back_pressure` and steered `velocity` in `[[euler.surface_bc]]` (upstream #150, #152). Domain sides: per-side `[euler.boundary.back_pressure]` in [chex PR #190](https://github.com/ankithadas/chex/pull/190), through the residual, compact Jacobian, adjoint and multigrid. A mass-flow target on a domain side is not included. |
+| 2026-12-01 | ✅ [BND-023](03-boundary-conditions-unsteady-motion.md#BND-023) | Upstream: a fan face is `back_pressure` or a steered `velocity` condition (Cart3D `InletPressRatioBC` / `InletVelocityBC` + `TargetMFR`) in `[[euler.surface_bc]]` (chex #150, #152), with the post-shock lockout. |
+| 2026-12-01 | ✅ [BND-024](03-boundary-conditions-unsteady-motion.md#BND-024) | Upstream: a nozzle plenum is `stagnation` (`PowerStagBC`) in `[[euler.surface_bc]]` (chex #150, #152). |
+| 2026-12-01 | ✅ [BND-007](03-boundary-conditions-unsteady-motion.md#BND-007) | Components: `state` (`SurfBC`) in `[[euler.surface_bc]]` (upstream #150, #152). Domain sides: `state` / `supersonic_inlet` with `[euler.boundary.state.<side>]` in [chex PR #191](https://github.com/ankithadas/chex/pull/191), two-state flux as far field, through the compact Jacobian, adjoint and multigrid. |
+| 2026-12-01 | ✅ [BND-026](03-boundary-conditions-unsteady-motion.md#BND-026) | Engine/inlet/nozzle performance outputs per powered component and engine family (mass-flow ratio, area/mass-averaged p, p_t, T_t, recovery, ram drag, gross/net thrust, power) in `[euler.propulsion]` CSV and end-of-run printout: [chex PR #189](https://github.com/ankithadas/chex/pull/189). Distortion indices and capture-area ratios remain (BND-027). |
+| 2026-12-01 | ✅ [OUT-050](06-outputs-postprocessing-workflows.md#OUT-050) | Duplicate of BND-026: done in [chex PR #189](https://github.com/ankithadas/chex/pull/189). |
+| 2026-12-01 | ✅ [BND-033](03-boundary-conditions-unsteady-motion.md#BND-033) | Upstream: `[euler.target_cl]` (chex #148) trims alpha to a target CL with a secant slope, update interval, response check and step cap; the trim is kept in checkpoints. ADJ-011 (adjoint correction, exact dCL/dalpha from `xsensit`) is still open. |
+| 2026-12-01 | ✅ [OUT-023](06-outputs-postprocessing-workflows.md#OUT-023) | Duplicate of BND-033: done upstream as `[euler.target_cl]` (chex #148). |
+| 2026-12-01 | ✅ [NUM-023](02-numerical-methods.md#NUM-023) | Upstream: `[euler.unsteady]` (chex #149): BDF1/BDF2 dual time with FAS or pseudo-time subiterations, the term in the operator on every level, round-off-aware step convergence, step history CSV. Still open: Newton-Krylov subiterations and variable steps. |
+| 2026-12-01 | ✅ [BND-045](03-boundary-conditions-unsteady-motion.md#BND-045) | Duplicate of NUM-023: done upstream as `[euler.unsteady]` (chex #149); Newton inner iterations still open. |
+| 2026-12-01 | ✅ [PHY-044](01-physics-and-solver-types.md#PHY-044) | Duplicate of NUM-023: done upstream as `[euler.unsteady]` (chex #149). |
+| 2026-12-01 | ✅ [BND-044](03-boundary-conditions-unsteady-motion.md#BND-044) | Upstream (chex #149): physical time and steps, two time levels, the older level checkpointed beside the newest (`<stem>-previous`) and read back on restart, periodic outputs counted in steps. |
+| 2026-12-01 | ✅ [OUT-046](06-outputs-postprocessing-workflows.md#OUT-046) | Upstream: the `equivalent_area` sensor (chex #154): Cart3D's eaSensor A_e(x) and dp/p signature on a line, with its adjoint and target files. Still open as a separate item: sonic-boom propagation export (OUT-047). |
+| 2026-12-01 | ✅ [BND-069](03-boundary-conditions-unsteady-motion.md#BND-069) | Duplicate of OUT-046: done upstream (chex #154). |
+| 2026-12-01 | ✅ [ADJ-027](04-adjoint-design-adaptation.md#ADJ-027) | `sensor_sample = "linear"` (unlimited least-squares reconstruction at the sample point, adjoint through fixed stencil weights) on point, line and equivalent-area sensors: [chex PR #193](https://github.com/ankithadas/chex/pull/193). Not done: cylinder (azimuthal) sensors and the O(samples x regions) owner search. |
+| 2026-12-01 | 🟡 [PHY-002](01-physics-and-solver-types.md#PHY-002) | Upstream: the free stream can be given as Mach, alpha and beta (chex #140). Still open: temperature/altitude/Reynolds inputs and a dimensional reference state for viscous runs. |
+| 2026-12-01 | 🟡 [BND-037](03-boundary-conditions-unsteady-motion.md#BND-037) | Duplicate of PHY-002 (partly done upstream; see there). |
+| 2026-12-01 | ✅ [ADJ-031](04-adjoint-design-adaptation.md#ADJ-031) | Upstream: `mass_flow` functional. Added in [chex PR #195](https://github.com/ankithadas/chex/pull/195): `total_pressure`, `total_pressure_recovery`, `flow_uniformity`, `momentum_distortion`, `pressure_drop` on powered components, with adjoint. Not done: domain-side variants; the functional uses the configured, not the steered, velocity. |
 
 ---
 
@@ -404,10 +437,10 @@ These deliver the most per unit of effort. Some depend on a foundation item, sho
 | ID | Item | Area | Pri | Depends on |
 |---|---|---|---|---|
 | [ADJ-001](04-adjoint-design-adaptation.md#ADJ-001) | Finite-difference remesh gradient check driver | ADJ | P0 | — |
-| [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | Per-patch boundary parameters and patch-integrated reductions | BND | P0 | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |
-| [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) | Subsonic total-pressure / total-temperature inlet | BND | P0 | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002), [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |
-| [BND-033](03-boundary-conditions-unsteady-motion.md#BND-033) | Fixed-CL mode | BND | P0 | — |
-| [PHY-002](01-physics-and-solver-types.md#PHY-002) | Non-dimensionalisation and reference-state system | PHY | P0 | — |
+| [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | ✅ Per-patch boundary parameters and patch-integrated reductions | BND | P0 | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |
+| [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) | ✅ Subsonic total-pressure / total-temperature inlet | BND | P0 | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002), [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |
+| [BND-033](03-boundary-conditions-unsteady-motion.md#BND-033) | ✅ Fixed-CL mode | BND | P0 | — |
+| [PHY-002](01-physics-and-solver-types.md#PHY-002) | 🟡 Non-dimensionalisation and reference-state system | PHY | P0 | — |
 | [PHY-005](01-physics-and-solver-types.md#PHY-005) | Transport property models (viscosity, conductivity) | PHY | P0 | [PHY-001](01-physics-and-solver-types.md#PHY-001) |
 | [PHY-014](01-physics-and-solver-types.md#PHY-014) | Viscous surface outputs (Cf, Ch, y+, wall shear, separation lines) | PHY | P0 | [PHY-007](01-physics-and-solver-types.md#PHY-007) |
 | [PHY-025](01-physics-and-solver-types.md#PHY-025) | SA-neg (negative SA) | PHY | P0 | [PHY-024](01-physics-and-solver-types.md#PHY-024) |
@@ -425,10 +458,10 @@ These deliver the most per unit of effort. Some depend on a foundation item, sho
 | [ADJ-061](04-adjoint-design-adaptation.md#ADJ-061) | Gradient and design-history outputs | ADJ | P1 | [ADJ-014](04-adjoint-design-adaptation.md#ADJ-014) |
 | [ADJ-063](04-adjoint-design-adaptation.md#ADJ-063) | Design workflow documentation | ADJ | P1 | [ADJ-033](04-adjoint-design-adaptation.md#ADJ-033) |
 | [BND-003](03-boundary-conditions-unsteady-motion.md#BND-003) | Characteristic far field as a named, default-able condition | BND | P1 | — |
-| [BND-006](03-boundary-conditions-unsteady-motion.md#BND-006) | Mass-flow inlet | BND | P1 | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |
-| [BND-009](03-boundary-conditions-unsteady-motion.md#BND-009) | Per-patch static-pressure outlet and target-mass-flow outlet | BND | P1 | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) |
+| [BND-006](03-boundary-conditions-unsteady-motion.md#BND-006) | ✅ Mass-flow inlet | BND | P1 | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |
+| [BND-009](03-boundary-conditions-unsteady-motion.md#BND-009) | ✅ Per-patch static-pressure outlet and target-mass-flow outlet | BND | P1 | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) |
 | [BND-017](03-boundary-conditions-unsteady-motion.md#BND-017) | Moving-wall (wall-velocity) slip condition | BND | P1 | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |
-| [BND-024](03-boundary-conditions-unsteady-motion.md#BND-024) | Engine exhaust (nozzle plenum) boundary condition | BND | P1 | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |
+| [BND-024](03-boundary-conditions-unsteady-motion.md#BND-024) | ✅ Engine exhaust (nozzle plenum) boundary condition | BND | P1 | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |
 | [BND-029](03-boundary-conditions-unsteady-motion.md#BND-029) | Actuator disk with radial load distribution from file | BND | P1 | [BND-028](03-boundary-conditions-unsteady-motion.md#BND-028) |
 | [MSH-047](05-meshing-parallel-io-infrastructure.md#MSH-047) | CMake install, export targets and package config | MSH | P1 | — |
 | [MSH-048](05-meshing-parallel-io-infrastructure.md#MSH-048) | Version and build provenance | MSH | P1 | — |
@@ -468,10 +501,10 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | ID | Item | Area | Pri | Size | Depends on | Also covered by |
 |---|---|---|---|---|---|---|
 | [ADJ-001](04-adjoint-design-adaptation.md#ADJ-001) | Finite-difference remesh gradient check driver | ADJ | P0 | S | — | [OUT-057](06-outputs-postprocessing-workflows.md#OUT-057) |
-| [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | Per-patch boundary parameters and patch-integrated reductions | BND | P0 | S | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
-| [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) | Subsonic total-pressure / total-temperature inlet | BND | P0 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002), [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
-| [BND-033](03-boundary-conditions-unsteady-motion.md#BND-033) | Fixed-CL mode | BND | P0 | S | — | [OUT-023](06-outputs-postprocessing-workflows.md#OUT-023) |
-| [PHY-002](01-physics-and-solver-types.md#PHY-002) | Non-dimensionalisation and reference-state system | PHY | P0 | S | — | [BND-037](03-boundary-conditions-unsteady-motion.md#BND-037) |
+| [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | ✅ Per-patch boundary parameters and patch-integrated reductions | BND | P0 | S | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
+| [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) | ✅ Subsonic total-pressure / total-temperature inlet | BND | P0 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002), [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
+| [BND-033](03-boundary-conditions-unsteady-motion.md#BND-033) | ✅ Fixed-CL mode | BND | P0 | S | — | [OUT-023](06-outputs-postprocessing-workflows.md#OUT-023) |
+| [PHY-002](01-physics-and-solver-types.md#PHY-002) | 🟡 Non-dimensionalisation and reference-state system | PHY | P0 | S | — | [BND-037](03-boundary-conditions-unsteady-motion.md#BND-037) |
 | [PHY-005](01-physics-and-solver-types.md#PHY-005) | Transport property models (viscosity, conductivity) | PHY | P0 | S | [PHY-001](01-physics-and-solver-types.md#PHY-001) |  |
 | [PHY-014](01-physics-and-solver-types.md#PHY-014) | Viscous surface outputs (Cf, Ch, y+, wall shear, separation lines) | PHY | P0 | S | [PHY-007](01-physics-and-solver-types.md#PHY-007) |  |
 | [PHY-025](01-physics-and-solver-types.md#PHY-025) | SA-neg (negative SA) | PHY | P0 | S | [PHY-024](01-physics-and-solver-types.md#PHY-024) |  |
@@ -481,7 +514,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [ADJ-003](04-adjoint-design-adaptation.md#ADJ-003) | Analytic geometric partial of the residual | ADJ | P0 | M | — |  |
 | [ADJ-004](04-adjoint-design-adaptation.md#ADJ-004) | Distributed cut-cell sensitivity | ADJ | P0 | M | [ADJ-002](04-adjoint-design-adaptation.md#ADJ-002) |  |
 | [ADJ-014](04-adjoint-design-adaptation.md#ADJ-014) | Design-variable abstraction and parameterisation Jacobian | ADJ | P0 | M | — |  |
-| [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) | Per-component BC assignment on embedded surfaces | BND | P0 | M | — |  |
+| [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) | ✅ Per-component BC assignment on embedded surfaces | BND | P0 | M | — |  |
 | [PHY-001](01-physics-and-solver-types.md#PHY-001) | Device-side physics model layer (templated point kernels) | PHY | P0 | M | — |  |
 | [PHY-004](01-physics-and-solver-types.md#PHY-004) | Exact wall distance field | PHY | P0 | M | — | [MSH-004](05-meshing-parallel-io-infrastructure.md#MSH-004) |
 | [PHY-010](01-physics-and-solver-types.md#PHY-010) | Small-cell stability for viscous terms (stiffness of cut slivers) | PHY | P0 | M | [PHY-006](01-physics-and-solver-types.md#PHY-006) |  |
@@ -511,10 +544,10 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [ADJ-061](04-adjoint-design-adaptation.md#ADJ-061) | Gradient and design-history outputs | ADJ | P1 | S | [ADJ-014](04-adjoint-design-adaptation.md#ADJ-014) |  |
 | [ADJ-063](04-adjoint-design-adaptation.md#ADJ-063) | Design workflow documentation | ADJ | P1 | S | [ADJ-033](04-adjoint-design-adaptation.md#ADJ-033) |  |
 | [BND-003](03-boundary-conditions-unsteady-motion.md#BND-003) | Characteristic far field as a named, default-able condition | BND | P1 | S | — |  |
-| [BND-006](03-boundary-conditions-unsteady-motion.md#BND-006) | Mass-flow inlet | BND | P1 | S | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |  |
-| [BND-009](03-boundary-conditions-unsteady-motion.md#BND-009) | Per-patch static-pressure outlet and target-mass-flow outlet | BND | P1 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) |  |
+| [BND-006](03-boundary-conditions-unsteady-motion.md#BND-006) | ✅ Mass-flow inlet | BND | P1 | S | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |  |
+| [BND-009](03-boundary-conditions-unsteady-motion.md#BND-009) | ✅ Per-patch static-pressure outlet and target-mass-flow outlet | BND | P1 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) |  |
 | [BND-017](03-boundary-conditions-unsteady-motion.md#BND-017) | Moving-wall (wall-velocity) slip condition | BND | P1 | S | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
-| [BND-024](03-boundary-conditions-unsteady-motion.md#BND-024) | Engine exhaust (nozzle plenum) boundary condition | BND | P1 | S | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |  |
+| [BND-024](03-boundary-conditions-unsteady-motion.md#BND-024) | ✅ Engine exhaust (nozzle plenum) boundary condition | BND | P1 | S | [BND-005](03-boundary-conditions-unsteady-motion.md#BND-005) |  |
 | [BND-029](03-boundary-conditions-unsteady-motion.md#BND-029) | Actuator disk with radial load distribution from file | BND | P1 | S | [BND-028](03-boundary-conditions-unsteady-motion.md#BND-028) |  |
 | [MSH-047](05-meshing-parallel-io-infrastructure.md#MSH-047) | CMake install, export targets and package config | MSH | P1 | S | — |  |
 | [MSH-048](05-meshing-parallel-io-infrastructure.md#MSH-048) | Version and build provenance | MSH | P1 | S | — |  |
@@ -547,10 +580,10 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [ADJ-024](04-adjoint-design-adaptation.md#ADJ-024) | Exact geometric functionals with analytic gradients | ADJ | P1 | M | [ADJ-014](04-adjoint-design-adaptation.md#ADJ-014) |  |
 | [ADJ-036](04-adjoint-design-adaptation.md#ADJ-036) | Mesh adaptation in the design loop | ADJ | P1 | M | [MSH-026](05-meshing-parallel-io-infrastructure.md#MSH-026), [ADJ-033](04-adjoint-design-adaptation.md#ADJ-033) |  |
 | [ADJ-042](04-adjoint-design-adaptation.md#ADJ-042) | Adjoint coverage for all residual features | ADJ | P1 | M | [PHY-003](01-physics-and-solver-types.md#PHY-003) |  |
-| [BND-023](03-boundary-conditions-unsteady-motion.md#BND-023) | Engine fan-face (inflow) boundary condition | BND | P1 | M | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002), [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
+| [BND-023](03-boundary-conditions-unsteady-motion.md#BND-023) | ✅ Engine fan-face (inflow) boundary condition | BND | P1 | M | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002), [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
 | [BND-028](03-boundary-conditions-unsteady-motion.md#BND-028) | Actuator disk as a volumetric source term | BND | P1 | M | — | [PHY-057](01-physics-and-solver-types.md#PHY-057) |
 | [BND-043](03-boundary-conditions-unsteady-motion.md#BND-043) | Grid-velocity (ALE) flux infrastructure and geometric conservation | BND | P1 | M | — |  |
-| [BND-044](03-boundary-conditions-unsteady-motion.md#BND-044) | Time-accurate solver infrastructure (physical time, time levels, unsteady restart) | BND | P1 | M | — |  |
+| [BND-044](03-boundary-conditions-unsteady-motion.md#BND-044) | ✅ Time-accurate solver infrastructure (physical time, time levels, unsteady restart) | BND | P1 | M | — |  |
 | [BND-049](03-boundary-conditions-unsteady-motion.md#BND-049) | Rigid-body motion in a body-fixed non-inertial frame (pitching, plunging, rotation, translation) | BND | P1 | M | [NUM-023](02-numerical-methods.md#NUM-023), [BND-043](03-boundary-conditions-unsteady-motion.md#BND-043) |  |
 | [MSH-026](05-meshing-parallel-io-infrastructure.md#MSH-026) | Restart onto a non-nested mesh (general solution transfer) | MSH | P1 | M | — | [OUT-060](06-outputs-postprocessing-workflows.md#OUT-060), [ADJ-035](04-adjoint-design-adaptation.md#ADJ-035) |
 | [MSH-043](05-meshing-parallel-io-infrastructure.md#MSH-043) | Named-field extensible checkpoint state | MSH | P1 | M | — |  |
@@ -581,7 +614,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [ADJ-049](04-adjoint-design-adaptation.md#ADJ-049) | Viscous adjoint (laminar Navier–Stokes) | ADJ | P1 | L | [PHY-003](01-physics-and-solver-types.md#PHY-003) | [PHY-015](01-physics-and-solver-types.md#PHY-015) |
 | [MSH-001](05-meshing-parallel-io-infrastructure.md#MSH-001) | Distributed overset connectivity | MSH | P1 | L | [MSH-002](05-meshing-parallel-io-infrastructure.md#MSH-002) | [BND-054](03-boundary-conditions-unsteady-motion.md#BND-054) |
 | [MSH-002](05-meshing-parallel-io-infrastructure.md#MSH-002) | Distributed strand mesh | MSH | P1 | L | — |  |
-| [NUM-023](02-numerical-methods.md#NUM-023) | Dual time stepping (BDF1 and BDF2) for time-accurate flow | NUM | P1 | L | — | [BND-045](03-boundary-conditions-unsteady-motion.md#BND-045), [PHY-044](01-physics-and-solver-types.md#PHY-044) |
+| [NUM-023](02-numerical-methods.md#NUM-023) | ✅ Dual time stepping (BDF1 and BDF2) for time-accurate flow | NUM | P1 | L | — | [BND-045](03-boundary-conditions-unsteady-motion.md#BND-045), [PHY-044](01-physics-and-solver-types.md#PHY-044) |
 | [OUT-069](06-outputs-postprocessing-workflows.md#OUT-069) | In-process C++ driver API | OUT | P1 | L | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001) |  |
 | [OUT-070](06-outputs-postprocessing-workflows.md#OUT-070) | Python bindings | OUT | P1 | L | [OUT-069](06-outputs-postprocessing-workflows.md#OUT-069) | [MSH-051](05-meshing-parallel-io-infrastructure.md#MSH-051), [ADJ-034](04-adjoint-design-adaptation.md#ADJ-034), [BND-065](03-boundary-conditions-unsteady-motion.md#BND-065) |
 | [PHY-019](01-physics-and-solver-types.md#PHY-019) | ODE equilibrium wall model (Berger–Aftosmis style) for cut cells | PHY | P1 | L | [PHY-018](01-physics-and-solver-types.md#PHY-018) |  |
@@ -601,11 +634,11 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [ADJ-048](04-adjoint-design-adaptation.md#ADJ-048) | Adjoint restart files | ADJ | P2 | S | — |  |
 | [ADJ-062](04-adjoint-design-adaptation.md#ADJ-062) | Adjoint field visualisation outputs | ADJ | P2 | S | — |  |
 | [ADJ-064](04-adjoint-design-adaptation.md#ADJ-064) | Freestream and shape sensitivity in chex_adapt | ADJ | P2 | S | [ADJ-002](04-adjoint-design-adaptation.md#ADJ-002) |  |
-| [BND-007](03-boundary-conditions-unsteady-motion.md#BND-007) | Supersonic inlet with per-patch primitive state | BND | P2 | S | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
+| [BND-007](03-boundary-conditions-unsteady-motion.md#BND-007) | ✅ Supersonic inlet with per-patch primitive state | BND | P2 | S | [BND-001](03-boundary-conditions-unsteady-motion.md#BND-001) |  |
 | [BND-019](03-boundary-conditions-unsteady-motion.md#BND-019) | Expression-defined and time-dependent boundary data | BND | P2 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) |  |
 | [BND-021](03-boundary-conditions-unsteady-motion.md#BND-021) | BC and frame ramping | BND | P2 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) |  |
 | [BND-025](03-boundary-conditions-unsteady-motion.md#BND-025) | Exhaust-to-inlet mass-flow coupling | BND | P2 | S | [BND-024](03-boundary-conditions-unsteady-motion.md#BND-024), [BND-023](03-boundary-conditions-unsteady-motion.md#BND-023) |  |
-| [BND-026](03-boundary-conditions-unsteady-motion.md#BND-026) | Propulsion performance outputs | BND | P2 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | [OUT-050](06-outputs-postprocessing-workflows.md#OUT-050) |
+| [BND-026](03-boundary-conditions-unsteady-motion.md#BND-026) | ✅ Propulsion performance outputs | BND | P2 | S | [BND-002](03-boundary-conditions-unsteady-motion.md#BND-002) | [OUT-050](06-outputs-postprocessing-workflows.md#OUT-050) |
 | [BND-031](03-boundary-conditions-unsteady-motion.md#BND-031) | Thrust / power / drag-minus-thrust disk targets | BND | P2 | S | [BND-028](03-boundary-conditions-unsteady-motion.md#BND-028), [BND-026](03-boundary-conditions-unsteady-motion.md#BND-026) |  |
 | [MSH-006](05-meshing-parallel-io-infrastructure.md#MSH-006) | Cut-cell mesh quality report | MSH | P2 | S | — |  |
 | [MSH-034](05-meshing-parallel-io-infrastructure.md#MSH-034) | Configuration deprecation aliases and migration tool | MSH | P2 | S | — |  |
@@ -702,7 +735,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [OUT-038](06-outputs-postprocessing-workflows.md#OUT-038) | High-order probe interpolation | OUT | P2 | M | [OUT-037](06-outputs-postprocessing-workflows.md#OUT-037) |  |
 | [OUT-041](06-outputs-postprocessing-workflows.md#OUT-041) | Analysis planes and flow-quality metrics | OUT | P2 | M | [OUT-035](06-outputs-postprocessing-workflows.md#OUT-035) |  |
 | [OUT-045](06-outputs-postprocessing-workflows.md#OUT-045) | Time-averaged outputs for unsteady runs | OUT | P2 | M | [OUT-001](06-outputs-postprocessing-workflows.md#OUT-001), [OUT-043](06-outputs-postprocessing-workflows.md#OUT-043) | [BND-048](03-boundary-conditions-unsteady-motion.md#BND-048) |
-| [OUT-046](06-outputs-postprocessing-workflows.md#OUT-046) | Near-field signature and equivalent area | OUT | P2 | M | [OUT-037](06-outputs-postprocessing-workflows.md#OUT-037), [OUT-038](06-outputs-postprocessing-workflows.md#OUT-038) | [BND-069](03-boundary-conditions-unsteady-motion.md#BND-069), [ADJ-027](04-adjoint-design-adaptation.md#ADJ-027) |
+| [OUT-046](06-outputs-postprocessing-workflows.md#OUT-046) | ✅ Near-field signature and equivalent area | OUT | P2 | M | [OUT-037](06-outputs-postprocessing-workflows.md#OUT-037), [OUT-038](06-outputs-postprocessing-workflows.md#OUT-038) | [BND-069](03-boundary-conditions-unsteady-motion.md#BND-069), [ADJ-027](04-adjoint-design-adaptation.md#ADJ-027) |
 | [OUT-071](06-outputs-postprocessing-workflows.md#OUT-071) | Zero-copy array access (host and device) | OUT | P2 | M | [OUT-070](06-outputs-postprocessing-workflows.md#OUT-070) |  |
 | [OUT-072](06-outputs-postprocessing-workflows.md#OUT-072) | Per-cycle Python callbacks | OUT | P2 | M | [OUT-070](06-outputs-postprocessing-workflows.md#OUT-070) |  |
 | [PHY-046](01-physics-and-solver-types.md#PHY-046) | Low-dissipation flux blending for scale-resolving simulations | PHY | P2 | M | [PHY-045](01-physics-and-solver-types.md#PHY-045) |  |
@@ -797,7 +830,7 @@ Every distinct item, sorted by priority, then size, then area. **Pri** and **Siz
 | [PHY-075](01-physics-and-solver-types.md#PHY-075) | Buoyancy (Boussinesq / variable-density gravity) | PHY | P3 | S | [PHY-056](01-physics-and-solver-types.md#PHY-056) |  |
 | [PHY-084](01-physics-and-solver-types.md#PHY-084) | Template solver / plug-in physics pattern | PHY | P3 | S | [PHY-001](01-physics-and-solver-types.md#PHY-001) |  |
 | [ADJ-029](04-adjoint-design-adaptation.md#ADJ-029) | Custom objective expressions | ADJ | P3 | M | [ADJ-028](04-adjoint-design-adaptation.md#ADJ-028) |  |
-| [ADJ-031](04-adjoint-design-adaptation.md#ADJ-031) | Internal-flow surface objectives | ADJ | P3 | M | — |  |
+| [ADJ-031](04-adjoint-design-adaptation.md#ADJ-031) | ✅ Internal-flow surface objectives | ADJ | P3 | M | — |  |
 | [ADJ-039](04-adjoint-design-adaptation.md#ADJ-039) | Error-aware optimisation using corrected functionals | ADJ | P3 | M | [ADJ-036](04-adjoint-design-adaptation.md#ADJ-036) |  |
 | [BND-015](03-boundary-conditions-unsteady-motion.md#BND-015) | Streamwise-periodic driven flow | BND | P3 | M | [PHY-056](01-physics-and-solver-types.md#PHY-056), [MSH-005](05-meshing-parallel-io-infrastructure.md#MSH-005) | [PHY-076](01-physics-and-solver-types.md#PHY-076) |
 | [BND-035](03-boundary-conditions-unsteady-motion.md#BND-035) | Trim mode (fixed CL and CM) | BND | P3 | M | [BND-018](03-boundary-conditions-unsteady-motion.md#BND-018), [BND-033](03-boundary-conditions-unsteady-motion.md#BND-033) |  |

@@ -88,7 +88,8 @@ Items are grouped: (A) foundations, (B) laminar Navier–Stokes, (C) wall treatm
 
 <a id="PHY-002"></a>
 
-### PHY-002 · Non-dimensionalisation and reference-state system
+### 🟡 PHY-002 · Non-dimensionalisation and reference-state system
+- **Status:** 🟡 2026-12-01: Upstream: the free stream can be given as Mach, alpha and beta (chex #140). Still open: temperature/altitude/Reynolds inputs and a dimensional reference state for viscous runs.
 - **Priority:** P0
 - **Difficulty:** S
 - **Depends on:** none
@@ -561,7 +562,8 @@ Items are grouped: (A) foundations, (B) laminar Navier–Stokes, (C) wall treatm
 
 <a id="PHY-044"></a>
 
-### PHY-044 · Physical-time (dual-time) integration — prerequisite for unsteady physics
+### ✅ PHY-044 · Physical-time (dual-time) integration — prerequisite for unsteady physics
+- **Status:** ✅ 2026-12-01: Duplicate of NUM-023: done upstream as `[euler.unsteady]` (chex #149).
 - **Priority:** P1
 - **Difficulty:** M
 - **Depends on:** none

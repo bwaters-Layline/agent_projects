@@ -476,7 +476,8 @@ Items are grouped by theme; titles are unique and referenced in "Depends on".
 
 <a id="ADJ-027"></a>
 
-### ADJ-027 · Reconstructed off-body pressure sensors and near-field signatures
+### ✅ ADJ-027 · Reconstructed off-body pressure sensors and near-field signatures
+- **Status:** ✅ 2026-12-01: `sensor_sample = "linear"` (unlimited least-squares reconstruction at the sample point, adjoint through fixed stencil weights) on point, line and equivalent-area sensors: [chex PR #193](https://github.com/ankithadas/chex/pull/193). Not done: cylinder (azimuthal) sensors and the O(samples x regions) owner search.
 - **Priority:** P2 (medium)
 - **Difficulty:** M (1–3 weeks)
 - **Depends on:** none
@@ -519,7 +520,8 @@ Items are grouped by theme; titles are unique and referenced in "Depends on".
 
 <a id="ADJ-031"></a>
 
-### ADJ-031 · Internal-flow surface objectives
+### ✅ ADJ-031 · Internal-flow surface objectives
+- **Status:** ✅ 2026-12-01: Upstream: `mass_flow` functional. Added in [chex PR #195](https://github.com/ankithadas/chex/pull/195): `total_pressure`, `total_pressure_recovery`, `flow_uniformity`, `momentum_distortion`, `pressure_drop` on powered components, with adjoint. Not done: domain-side variants; the functional uses the configured, not the steered, velocity.
 - **Priority:** P3 (low/nice-to-have)
 - **Difficulty:** M (1–3 weeks)
 - **Depends on:** none (but requires inflow/outflow/engine boundary conditions, outside this audit)

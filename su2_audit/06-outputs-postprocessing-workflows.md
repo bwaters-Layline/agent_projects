@@ -507,7 +507,8 @@ Items are grouped by theme. Priority reflects value to Chex's current user base:
 
 <a id="OUT-023"></a>
 
-### OUT-023 · Target-lift (fixed-CL) mode
+### ✅ OUT-023 · Target-lift (fixed-CL) mode
+- **Status:** ✅ 2026-12-01: Duplicate of BND-033: done upstream as `[euler.target_cl]` (chex #148).
 - **Priority:** P1 (high)
 - **Difficulty:** M (1–3 weeks)
 - **Depends on:** Cauchy convergence on coefficients
@@ -873,7 +874,8 @@ Items are grouped by theme. Priority reflects value to Chex's current user base:
 
 <a id="OUT-046"></a>
 
-### OUT-046 · Near-field signature and equivalent area
+### ✅ OUT-046 · Near-field signature and equivalent area
+- **Status:** ✅ 2026-12-01: Upstream: the `equivalent_area` sensor (chex #154): Cart3D's eaSensor A_e(x) and dp/p signature on a line, with its adjoint and target files. Still open as a separate item: sonic-boom propagation export (OUT-047).
 - **Priority:** P2 (medium)
 - **Difficulty:** M (1–3 weeks)
 - **Depends on:** General probes (any expression), High-order probe interpolation
@@ -933,7 +935,8 @@ Items are grouped by theme. Priority reflects value to Chex's current user base:
 
 <a id="OUT-050"></a>
 
-### OUT-050 · Engine and actuator-disk performance outputs
+### ✅ OUT-050 · Engine and actuator-disk performance outputs
+- **Status:** ✅ 2026-12-01: Duplicate of BND-026: done in [chex PR #189](https://github.com/ankithadas/chex/pull/189).
 - **Priority:** P3 (low/nice-to-have)
 - **Difficulty:** M (1–3 weeks)
 - **Depends on:** engine inflow/exhaust and actuator-disk BCs (BC agent), Momentum and viscous force split framework

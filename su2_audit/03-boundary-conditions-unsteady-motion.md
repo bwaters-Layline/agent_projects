@@ -148,7 +148,8 @@ turbomachinery last.
 
 <a id="BND-001"></a>
 
-### BND-001 · Per-component BC assignment on embedded surfaces
+### ✅ BND-001 · Per-component BC assignment on embedded surfaces
+- **Status:** ✅ 2026-12-01: Upstream: `[[euler.surface_bc]]` (chex #150, #152) applies state, stagnation, back_pressure, velocity and mass_flow conditions to named geometry components.
 - **Priority:** P0
 - **Difficulty:** M
 - **Depends on:** none
@@ -158,7 +159,8 @@ turbomachinery last.
 
 <a id="BND-002"></a>
 
-### BND-002 · Per-patch boundary parameters and patch-integrated reductions
+### ✅ BND-002 · Per-patch boundary parameters and patch-integrated reductions
+- **Status:** ✅ 2026-12-01: Upstream: `[[euler.surface_bc]]` (chex #150, #152) takes per-component parameters; `EulerSurfaceFlows` integrates mass, momentum and energy per component, and `component_<id>_mass_flow` joins the loads columns.
 - **Priority:** P0
 - **Difficulty:** S
 - **Depends on:** Per-component BC assignment on embedded surfaces
@@ -190,7 +192,8 @@ turbomachinery last.
 
 <a id="BND-005"></a>
 
-### BND-005 · Subsonic total-pressure / total-temperature inlet
+### ✅ BND-005 · Subsonic total-pressure / total-temperature inlet
+- **Status:** ✅ 2026-12-01: Upstream: `stagnation` (Cart3D `PowerStagBC`) in `[[euler.surface_bc]]` (chex #150, #152): p_t, T_t, inflow along the component normal.
 - **Priority:** P0
 - **Difficulty:** S
 - **Depends on:** Per-component BC assignment on embedded surfaces; Per-patch boundary parameters and patch-integrated reductions
@@ -201,7 +204,8 @@ turbomachinery last.
 
 <a id="BND-006"></a>
 
-### BND-006 · Mass-flow inlet
+### ✅ BND-006 · Mass-flow inlet
+- **Status:** ✅ 2026-12-01: Upstream: `mass_flow` (Cart3D `PowerMFRBC`) in `[[euler.surface_bc]]` (chex #150, #152).
 - **Priority:** P1
 - **Difficulty:** S
 - **Depends on:** Subsonic total-pressure / total-temperature inlet
@@ -212,7 +216,8 @@ turbomachinery last.
 
 <a id="BND-007"></a>
 
-### BND-007 · Supersonic inlet with per-patch primitive state
+### ✅ BND-007 · Supersonic inlet with per-patch primitive state
+- **Status:** ✅ 2026-12-01: Components: `state` (`SurfBC`) in `[[euler.surface_bc]]` (upstream #150, #152). Domain sides: `state` / `supersonic_inlet` with `[euler.boundary.state.<side>]` in [chex PR #191](https://github.com/ankithadas/chex/pull/191), two-state flux as far field, through the compact Jacobian, adjoint and multigrid.
 - **Priority:** P2
 - **Difficulty:** S
 - **Depends on:** Per-component BC assignment on embedded surfaces
@@ -234,7 +239,8 @@ turbomachinery last.
 
 <a id="BND-009"></a>
 
-### BND-009 · Per-patch static-pressure outlet and target-mass-flow outlet
+### ✅ BND-009 · Per-patch static-pressure outlet and target-mass-flow outlet
+- **Status:** ✅ 2026-12-01: Components: `back_pressure` and steered `velocity` in `[[euler.surface_bc]]` (upstream #150, #152). Domain sides: per-side `[euler.boundary.back_pressure]` in [chex PR #190](https://github.com/ankithadas/chex/pull/190), through the residual, compact Jacobian, adjoint and multigrid. A mass-flow target on a domain side is not included.
 - **Priority:** P1
 - **Difficulty:** S
 - **Depends on:** Per-patch boundary parameters and patch-integrated reductions
@@ -388,7 +394,8 @@ turbomachinery last.
 
 <a id="BND-023"></a>
 
-### BND-023 · Engine fan-face (inflow) boundary condition
+### ✅ BND-023 · Engine fan-face (inflow) boundary condition
+- **Status:** ✅ 2026-12-01: Upstream: a fan face is `back_pressure` or a steered `velocity` condition (Cart3D `InletPressRatioBC` / `InletVelocityBC` + `TargetMFR`) in `[[euler.surface_bc]]` (chex #150, #152), with the post-shock lockout.
 - **Priority:** P1
 - **Difficulty:** M
 - **Depends on:** Per-component BC assignment on embedded surfaces; Per-patch boundary parameters and patch-integrated reductions
@@ -399,7 +406,8 @@ turbomachinery last.
 
 <a id="BND-024"></a>
 
-### BND-024 · Engine exhaust (nozzle plenum) boundary condition
+### ✅ BND-024 · Engine exhaust (nozzle plenum) boundary condition
+- **Status:** ✅ 2026-12-01: Upstream: a nozzle plenum is `stagnation` (`PowerStagBC`) in `[[euler.surface_bc]]` (chex #150, #152).
 - **Priority:** P1
 - **Difficulty:** S
 - **Depends on:** Subsonic total-pressure / total-temperature inlet
@@ -421,7 +429,8 @@ turbomachinery last.
 
 <a id="BND-026"></a>
 
-### BND-026 · Propulsion performance outputs
+### ✅ BND-026 · Propulsion performance outputs
+- **Status:** ✅ 2026-12-01: Engine/inlet/nozzle performance outputs per powered component and engine family (mass-flow ratio, area/mass-averaged p, p_t, T_t, recovery, ram drag, gross/net thrust, power) in `[euler.propulsion]` CSV and end-of-run printout: [chex PR #189](https://github.com/ankithadas/chex/pull/189). Distortion indices and capture-area ratios remain (BND-027).
 - **Priority:** P1
 - **Difficulty:** S
 - **Depends on:** Per-patch boundary parameters and patch-integrated reductions
@@ -500,7 +509,8 @@ turbomachinery last.
 
 <a id="BND-033"></a>
 
-### BND-033 · Fixed-CL mode
+### ✅ BND-033 · Fixed-CL mode
+- **Status:** ✅ 2026-12-01: Upstream: `[euler.target_cl]` (chex #148) trims alpha to a target CL with a secant slope, update interval, response check and step cap; the trim is kept in checkpoints. ADJ-011 (adjoint correction, exact dCL/dalpha from `xsensit`) is still open.
 - **Priority:** P0
 - **Difficulty:** S
 - **Depends on:** none
@@ -545,7 +555,8 @@ turbomachinery last.
 
 <a id="BND-037"></a>
 
-### BND-037 · Free-stream specification by temperature, altitude and Reynolds number
+### 🟡 BND-037 · Free-stream specification by temperature, altitude and Reynolds number
+- **Status:** 🟡 2026-12-01: Duplicate of PHY-002 (partly done upstream; see there).
 - **Priority:** P3
 - **Difficulty:** S
 - **Depends on:** none
@@ -623,7 +634,8 @@ turbomachinery last.
 
 <a id="BND-044"></a>
 
-### BND-044 · Time-accurate solver infrastructure (physical time, time levels, unsteady restart)
+### ✅ BND-044 · Time-accurate solver infrastructure (physical time, time levels, unsteady restart)
+- **Status:** ✅ 2026-12-01: Upstream (chex #149): physical time and steps, two time levels, the older level checkpointed beside the newest (`<stem>-previous`) and read back on restart, periodic outputs counted in steps.
 - **Priority:** P0
 - **Difficulty:** M
 - **Depends on:** none
@@ -634,7 +646,8 @@ turbomachinery last.
 
 <a id="BND-045"></a>
 
-### BND-045 · Dual time stepping (BDF1/BDF2) with FAS and Newton inner iterations
+### ✅ BND-045 · Dual time stepping (BDF1/BDF2) with FAS and Newton inner iterations
+- **Status:** ✅ 2026-12-01: Duplicate of NUM-023: done upstream as `[euler.unsteady]` (chex #149); Newton inner iterations still open.
 - **Priority:** P0
 - **Difficulty:** M
 - **Depends on:** Time-accurate solver infrastructure (physical time, time levels, unsteady restart)
@@ -907,7 +920,8 @@ turbomachinery last.
 
 <a id="BND-069"></a>
 
-### BND-069 · Near-field signature extraction for sonic boom
+### ✅ BND-069 · Near-field signature extraction for sonic boom
+- **Status:** ✅ 2026-12-01: Duplicate of OUT-046: done upstream (chex #154).
 - **Priority:** P3
 - **Difficulty:** S
 - **Depends on:** none

@@ -746,7 +746,8 @@ Grouped by area; the priority is per item. Titles are unique so dependencies can
 
 <a id="NUM-023"></a>
 
-### NUM-023 · Dual time stepping (BDF1 and BDF2) for time-accurate flow
+### ✅ NUM-023 · Dual time stepping (BDF1 and BDF2) for time-accurate flow
+- **Status:** ✅ 2026-12-01: Upstream: `[euler.unsteady]` (chex #149): BDF1/BDF2 dual time with FAS or pseudo-time subiterations, the term in the operator on every level, round-off-aware step convergence, step history CSV. Still open: Newton-Krylov subiterations and variable steps.
 - **Priority:** P1
 - **Difficulty:** L
 - **Depends on:** none (better with "Per-cell CFL adaptation and local under-relaxation for

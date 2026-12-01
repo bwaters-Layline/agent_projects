@@ -13,7 +13,8 @@
   "p": "P0",
   "d": "S",
   "canonical": "",
-  "deps": []
+  "deps": [],
+  "status": "partial 2026-12-01: Upstream: the free stream can be given as Mach, alpha and beta (chex #140). Still open: temperature/altitude/Reynolds inputs and a dimensional reference state for viscous runs."
  },
  {
   "id": "PHY-003",
@@ -448,7 +449,8 @@
   "p": "P1",
   "d": "M",
   "canonical": "NUM-023",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Duplicate of NUM-023: done upstream as `[euler.unsteady]` (chex #149)."
  },
  {
   "id": "PHY-045",
@@ -1089,7 +1091,8 @@
   "p": "P1",
   "d": "L",
   "canonical": "",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Upstream: `[euler.unsteady]` (chex #149): BDF1/BDF2 dual time with FAS or pseudo-time subiterations, the term in the operator on every level, round-off-aware step convergence, step history CSV. Still open: Newton-Krylov subiterations and variable steps."
  },
  {
   "id": "NUM-024",
@@ -1359,7 +1362,8 @@
   "p": "P0",
   "d": "M",
   "canonical": "",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Upstream: `[[euler.surface_bc]]` (chex #150, #152) applies state, stagnation, back_pressure, velocity and mass_flow conditions to named geometry components."
  },
  {
   "id": "BND-002",
@@ -1369,7 +1373,8 @@
   "canonical": "",
   "deps": [
    "BND-001"
-  ]
+  ],
+  "status": "done 2026-12-01: Upstream: `[[euler.surface_bc]]` (chex #150, #152) takes per-component parameters; `EulerSurfaceFlows` integrates mass, momentum and energy per component, and `component_<id>_mass_flow` joins the loads columns."
  },
  {
   "id": "BND-003",
@@ -1398,7 +1403,8 @@
   "deps": [
    "BND-002",
    "BND-001"
-  ]
+  ],
+  "status": "done 2026-12-01: Upstream: `stagnation` (Cart3D `PowerStagBC`) in `[[euler.surface_bc]]` (chex #150, #152): p_t, T_t, inflow along the component normal."
  },
  {
   "id": "BND-006",
@@ -1408,7 +1414,8 @@
   "canonical": "",
   "deps": [
    "BND-005"
-  ]
+  ],
+  "status": "done 2026-12-01: Upstream: `mass_flow` (Cart3D `PowerMFRBC`) in `[[euler.surface_bc]]` (chex #150, #152)."
  },
  {
   "id": "BND-007",
@@ -1418,7 +1425,8 @@
   "canonical": "",
   "deps": [
    "BND-001"
-  ]
+  ],
+  "status": "done 2026-12-01: Components: `state` (`SurfBC`) in `[[euler.surface_bc]]` (upstream #150, #152). Domain sides: `state` / `supersonic_inlet` with `[euler.boundary.state.<side>]` in [chex PR #191](https://github.com/ankithadas/chex/pull/191), two-state flux as far field, through the compact Jacobian, adjoint and multigrid."
  },
  {
   "id": "BND-008",
@@ -1437,7 +1445,8 @@
   "canonical": "",
   "deps": [
    "BND-002"
-  ]
+  ],
+  "status": "done 2026-12-01: Components: `back_pressure` and steered `velocity` in `[[euler.surface_bc]]` (upstream #150, #152). Domain sides: per-side `[euler.boundary.back_pressure]` in [chex PR #190](https://github.com/ankithadas/chex/pull/190), through the residual, compact Jacobian, adjoint and multigrid. A mass-flow target on a domain side is not included."
  },
  {
   "id": "BND-010",
@@ -1580,7 +1589,8 @@
   "deps": [
    "BND-002",
    "BND-001"
-  ]
+  ],
+  "status": "done 2026-12-01: Upstream: a fan face is `back_pressure` or a steered `velocity` condition (Cart3D `InletPressRatioBC` / `InletVelocityBC` + `TargetMFR`) in `[[euler.surface_bc]]` (chex #150, #152), with the post-shock lockout."
  },
  {
   "id": "BND-024",
@@ -1590,7 +1600,8 @@
   "canonical": "",
   "deps": [
    "BND-005"
-  ]
+  ],
+  "status": "done 2026-12-01: Upstream: a nozzle plenum is `stagnation` (`PowerStagBC`) in `[[euler.surface_bc]]` (chex #150, #152)."
  },
  {
   "id": "BND-025",
@@ -1611,7 +1622,8 @@
   "canonical": "",
   "deps": [
    "BND-002"
-  ]
+  ],
+  "status": "done 2026-12-01: Engine/inlet/nozzle performance outputs per powered component and engine family (mass-flow ratio, area/mass-averaged p, p_t, T_t, recovery, ram drag, gross/net thrust, power) in `[euler.propulsion]` CSV and end-of-run printout: [chex PR #189](https://github.com/ankithadas/chex/pull/189). Distortion indices and capture-area ratios remain (BND-027)."
  },
  {
   "id": "BND-027",
@@ -1678,7 +1690,8 @@
   "p": "P0",
   "d": "S",
   "canonical": "",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Upstream: `[euler.target_cl]` (chex #148) trims alpha to a target CL with a secant slope, update interval, response check and step cap; the trim is kept in checkpoints. ADJ-011 (adjoint correction, exact dCL/dalpha from `xsensit`) is still open."
  },
  {
   "id": "BND-034",
@@ -1715,7 +1728,8 @@
   "p": "P3",
   "d": "S",
   "canonical": "PHY-002",
-  "deps": []
+  "deps": [],
+  "status": "partial 2026-12-01: Duplicate of PHY-002 (partly done upstream; see there)."
  },
  {
   "id": "BND-038",
@@ -1778,7 +1792,8 @@
   "p": "P1",
   "d": "M",
   "canonical": "",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Upstream (chex #149): physical time and steps, two time levels, the older level checkpointed beside the newest (`<stem>-previous`) and read back on restart, periodic outputs counted in steps."
  },
  {
   "id": "BND-045",
@@ -1788,7 +1803,8 @@
   "canonical": "NUM-023",
   "deps": [
    "BND-044"
-  ]
+  ],
+  "status": "done 2026-12-01: Duplicate of NUM-023: done upstream as `[euler.unsteady]` (chex #149); Newton inner iterations still open."
  },
  {
   "id": "BND-046",
@@ -2029,7 +2045,8 @@
   "p": "P3",
   "d": "S",
   "canonical": "OUT-046",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Duplicate of OUT-046: done upstream (chex #154)."
  },
  {
   "id": "BND-070",
@@ -2293,7 +2310,8 @@
   "p": "P2",
   "d": "M",
   "canonical": "OUT-046",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: `sensor_sample = \"linear\"` (unlimited least-squares reconstruction at the sample point, adjoint through fixed stencil weights) on point, line and equivalent-area sensors: [chex PR #193](https://github.com/ankithadas/chex/pull/193). Not done: cylinder (azimuthal) sensors and the O(samples x regions) owner search."
  },
  {
   "id": "ADJ-028",
@@ -2329,7 +2347,8 @@
   "p": "P3",
   "d": "M",
   "canonical": "",
-  "deps": []
+  "deps": [],
+  "status": "done 2026-12-01: Upstream: `mass_flow` functional. Added in [chex PR #195](https://github.com/ankithadas/chex/pull/195): `total_pressure`, `total_pressure_recovery`, `flow_uniformity`, `momentum_distortion`, `pressure_drop` on powered components, with adjoint. Not done: domain-side variants; the functional uses the configured, not the steered, velocity."
  },
  {
   "id": "ADJ-032",
@@ -3456,7 +3475,8 @@
   "canonical": "BND-033",
   "deps": [
    "OUT-008"
-  ]
+  ],
+  "status": "done 2026-12-01: Duplicate of BND-033: done upstream as `[euler.target_cl]` (chex #148)."
  },
  {
   "id": "OUT-024",
@@ -3681,7 +3701,8 @@
   "deps": [
    "OUT-037",
    "OUT-038"
-  ]
+  ],
+  "status": "done 2026-12-01: Upstream: the `equivalent_area` sensor (chex #154): Cart3D's eaSensor A_e(x) and dp/p signature on a line, with its adjoint and target files. Still open as a separate item: sonic-boom propagation export (OUT-047)."
  },
  {
   "id": "OUT-047",
@@ -3720,7 +3741,8 @@
   "canonical": "BND-026",
   "deps": [
    "OUT-016"
-  ]
+  ],
+  "status": "done 2026-12-01: Duplicate of BND-026: done in [chex PR #189](https://github.com/ankithadas/chex/pull/189)."
  },
  {
   "id": "OUT-051",
